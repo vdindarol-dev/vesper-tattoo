@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VESPER — Darkside &amp; Minimal Tattoo | Beylikdüzü / İstanbul</title>
-  <meta name="description" content="Kişiye özel dark-art, fine-line ve minimal dövme tasarımları. Beylikdüzü, İstanbul. WhatsApp ve DM üzerinden hızlı fiyat ve randevu." />
-  <meta name="keywords" content="Beylikdüzü dövme, Beylikdüzü minimal tattoo, Beylikdüzü darkside dövme, İstanbul fine-line tattoo, VESPER tattoo" />
+  <meta name="description" content="Kişiye özel dark-art, fine-line ve minimal dövme tasarımları. Beylikdüzü, İstanbul. WhatsApp ve DM üzerinden hızlı fiyat & randevu (@vesper.x666)." />
+  <meta name="keywords" content="Beylikdüzü dövme, Beylikdüzü minimal tattoo, Beylikdüzü darkside dövme, İstanbul fine-line tattoo, VESPER tattoo, vesper.x666" />
 
   <!-- Google Fonts: Bodoni Moda (High-Contrast Editorial Serif) & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,18 +20,19 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#0A0A0A',
-            charcoal: '#121212',
-            surface: '#161618',
-            ash: '#A3A3A3',
-            bone: '#F2F2F2',
-            crimson: '#8B2635',
-            crimsonGlow: '#B8334A',
-            violetMist: '#3A1D45',
+            matteBlack: '#09090B',
+            cardDark: '#111114',
+            cardHover: '#16161B',
+            borderThin: '#222226',
+            boneWhite: '#F4F4F5',
+            ashGray: '#9CA3AF',
+            deepViolet: '#3B185F',
+            deepCrimson: '#5C162E',
+            crimsonAccent: '#8B1E3F',
           },
           fontFamily: {
-            editorial: ['"Bodoni Moda"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'sans-serif'],
+            editorial: ['"Bodoni Moda"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
           }
         }
       }
@@ -40,371 +41,103 @@
 
   <style>
     body {
-      background-color: #0A0A0A;
-      color: #F2F2F2;
+      background-color: #09090B;
+      color: #F4F4F5;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
 
-    /* Referans görseldeki sol alt mor ve sağ üst koyu kızıl ambiyans geçişi */
-    .ambient-hero {
-      background:
-        radial-gradient(circle at 82% 28%, rgba(112, 28, 52, 0.34) 0%, rgba(10, 10, 10, 0) 48%),
-        radial-gradient(circle at 12% 85%, rgba(56, 26, 74, 0.36) 0%, rgba(10, 10, 10, 0) 46%),
-        linear-gradient(180deg, #0D0B0E 0%, #0A0A0A 100%);
+    /* Subtle dark ink grain overlay */
+    .ink-noise::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* İnce gümüş/crimson çerçeve parlaması */
-    .glass-card {
-      background: rgba(20, 20, 22, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    /* Hero Dual Corner Radial Glows matching reference image */
+    .hero-atmosphere {
+      background-color: #09090B;
+      background-image:
+        radial-gradient(circle at 8% 88%, rgba(59, 24, 95, 0.28) 0%, rgba(9, 9, 11, 0) 48%),
+        radial-gradient(circle at 92% 14%, rgba(92, 22, 46, 0.30) 0%, rgba(9, 9, 11, 0) 50%);
     }
 
-    .crimson-outline-btn {
-      background: rgba(139, 38, 53, 0.14);
-      border: 1px solid rgba(184, 51, 74, 0.65);
-      box-shadow: 0 0 24px rgba(139, 38, 53, 0.18);
-      transition: all 0.25s ease;
+    /* Crimson Glow Button */
+    .btn-crimson {
+      background: linear-gradient(135deg, rgba(92, 22, 46, 0.42) 0%, rgba(17, 17, 20, 0.95) 100%);
+      border: 1px solid rgba(157, 34, 71, 0.65);
+      box-shadow: 0 0 22px rgba(92, 22, 46, 0.25);
     }
-    .crimson-outline-btn:hover {
-      background: rgba(139, 38, 53, 0.28);
-      border-color: rgba(215, 70, 95, 0.9);
-      box-shadow: 0 0 32px rgba(184, 51, 74, 0.32);
-      transform: translateY(-1px);
-    }
-
-    .neutral-outline-btn {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: all 0.25s ease;
-    }
-    .neutral-outline-btn:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.28);
-      transform: translateY(-1px);
+    .btn-crimson:hover {
+      background: linear-gradient(135deg, rgba(122, 28, 60, 0.6) 0%, rgba(24, 24, 29, 0.98) 100%);
+      border-color: rgba(190, 49, 92, 0.85);
+      box-shadow: 0 0 28px rgba(139, 30, 63, 0.38);
     }
 
-    /* Özel scrollbar */
+    /* Flash Card Hover SVG Animation */
+    .flash-card:hover .flash-art {
+      transform: scale(1.045);
+      filter: drop-shadow(0 0 14px rgba(139, 30, 63, 0.35));
+    }
+    .flash-art {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    /* Accordion Transition */
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .faq-item.open .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #0A0A0A;
+      background: #09090B;
     }
     ::-webkit-scrollbar-thumb {
-      background: #27272A;
-      border-radius: 3px;
+      background: #222226;
+      border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #8B2635;
-    }
-
-    /* Form seçim aktif durumu */
-    .option-pill {
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.02);
-      transition: all 0.2s ease;
-    }
-    .option-pill:hover {
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-    .option-pill.active {
-      border-color: #B8334A;
-      background: rgba(139, 38, 53, 0.22);
-      color: #FFFFFF;
-      box-shadow: 0 0 16px rgba(139, 38, 53, 0.25);
+      background: #5C162E;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-crimson selection:text-white">
+<body class="ink-noise antialiased selection:bg-deepCrimson selection:text-white">
 
-  <!-- ÜST NAVİGASYON -->
-  <header class="sticky top-0 z-50 border-b border-white/[0.06] bg-obsidian/85 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
-      
-      <!-- Sol: Geometrik Boynuzlu Amblem + VESPER Logosu -->
-      <a href="#" class="flex items-center gap-3.5 group shrink-0">
-        <div class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/[0.02] border border-white/[0.07] group-hover:border-crimsonGlow/50 transition-colors">
-          <!-- Referans görseldeki özel V-boynuzlu amblem -->
-          <svg class="w-6 h-6 text-bone" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M9 6C6.5 10.5 7 16.5 11.5 21L18 30L24.5 21C29 16.5 29.5 10.5 27 6C25.5 10.5 23 13.5 18 15C13 13.5 10.5 10.5 9 6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M13.5 13.5L18 23L22.5 13.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="18" cy="9.5" r="1.3" fill="#B8334A"/>
-          </svg>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-lg tracking-[0.14em] font-medium text-bone leading-none lowercase">vespeя</span>
-          <span class="text-[9.5px] tracking-[0.22em] text-ash/75 uppercase mt-1.5">VESPER • DARKSIDE &amp; MINIMAL TATTOO</span>
-        </div>
-      </a>
-
-      <!-- Orta: Menü Linkleri -->
-      <nav class="hidden lg:flex items-center gap-8 text-[13px] text-ash font-normal">
-        <a href="#portfolyo" class="hover:text-bone transition-colors">Portfolyo</a>
-        <a href="#portfolyo" onclick="filterGallery('flash')" class="hover:text-bone transition-colors">Flash Tasarımlar</a>
-        <a href="#fiyat-hesapla" class="hover:text-bone transition-colors">Fiyat Hesaplama</a>
-        <a href="#hijyen" class="hover:text-bone transition-colors">Hijyen &amp; Süreç</a>
-        <a href="#iletisim" class="hover:text-bone transition-colors">İletişim</a>
-      </nav>
-
-      <!-- Sağ: Instagram Rozeti + Randevu CTA -->
-      <div class="flex items-center gap-3">
-        <a href="https://instagram.com/vesper.x666" target="_blank" rel="noopener noreferrer"
-           class="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-lg border border-white/10 bg-white/[0.02] hover:border-white/25 transition-all">
-          <svg class="w-4 h-4 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-          <div class="flex flex-col text-left leading-tight">
-            <span class="text-[9px] text-ash/70">Instagram</span>
-            <span class="text-xs font-medium text-bone">@vesper.x666</span>
-          </div>
-        </a>
-
-        <a href="https://wa.me/905468688788?text=Merhaba%20VESPER,%20d%C3%B6vme%20randevusu%20ve%20fiyat%20bilgisi%20almak%20istiyorum."
-           target="_blank" rel="noopener noreferrer"
-           class="crimson-outline-btn px-4 py-2.5 rounded-lg text-xs sm:text-[13px] font-medium text-bone whitespace-nowrap">
-          Randevu Al &amp; WhatsApp
-        </a>
-      </div>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 w-[92%] max-w-md">
+    <div class="bg-[#141418]/95 backdrop-blur-md border border-crimsonAccent/70 text-boneWhite px-4 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
+      <span class="w-7 h-7 rounded-full bg-deepCrimson/40 border border-crimsonAccent flex items-center justify-center text-rose-300 flex-shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+      </span>
+      <p id="toast-text" class="text-xs sm:text-sm font-normal text-boneWhite leading-snug"></p>
     </div>
-  </header>
+  </div>
 
-  <!-- HERO (GİRİŞ) BÖLÜMÜ — ASİMETRİK 2 SÜTUN -->
-  <section class="ambient-hero border-b border-white/[0.06] py-14 sm:py-20 lg:py-24">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-      
-      <!-- Sol Sütun: Editorial Başlık, CTA Butonları ve Konum/Telefon Rozetleri -->
-      <div class="lg:col-span-6 flex flex-col items-start">
-        <h1 class="font-editorial text-6xl sm:text-7xl lg:text-[84px] font-semibold tracking-tight text-bone leading-[0.95]">
-          VESPER
-        </h1>
-        <p class="mt-3 text-xl sm:text-2xl lg:text-[27px] font-normal tracking-[0.06em] text-bone/95 uppercase">
-          DARKSIDE &amp; MINIMAL TATTOO
-        </p>
+  <!-- 1. TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-md border-b border-borderThin">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
 
-        <p class="mt-6 text-sm sm:text-base text-ash leading-relaxed max-w-md font-light">
-          Kişiye özel dark-art, fine-line ve minimal dövme tasarımları.<br/>
-          Beylikdüzü, İstanbul.
-        </p>
-
-        <!-- Ana Butonlar -->
-        <div class="mt-8 flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
-          <a href="#fiyat-hesapla"
-             class="crimson-outline-btn px-6 py-3.5 rounded-lg text-sm font-medium text-bone flex items-center justify-center gap-2.5 w-full sm:w-auto">
-            <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-            </svg>
-            Hızlı Fiyat &amp; Randevu Al
-          </a>
-
-          <a href="#portfolyo"
-             class="neutral-outline-btn px-6 py-3.5 rounded-lg text-sm font-medium text-bone/90 flex items-center justify-center w-full sm:w-auto">
-            Tasarımları İncele
-          </a>
-        </div>
-
-        <!-- Alt Bilgi Rozetleri (Pills) -->
-        <div class="mt-8 flex flex-wrap items-center gap-2.5 text-xs text-ash">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08]">
-            <span class="text-crimsonGlow">📍</span> Beylikdüzü / İstanbul
-          </span>
-
-          <a href="tel:+905468688788"
-             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] hover:border-white/20 hover:text-bone transition-colors">
-            <svg class="w-3.5 h-3.5 text-ash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            0546 868 87 88
-          </a>
-
-          <a href="https://instagram.com/vesper.x666" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] hover:border-white/20 hover:text-bone transition-colors">
-            <span class="w-1.5 h-1.5 rounded-full bg-crimsonGlow"></span>
-            İletişim: DM &amp; WhatsApp
-          </a>
-        </div>
-      </div>
-
-      <!-- Sağ Sütun: Gerçek Stüdyo Fotoğrafı Vitrini -->
-      <div class="lg:col-span-6">
-        <div class="relative rounded-2xl overflow-hidden border border-white/[0.1] bg-[#0E0E10] shadow-[0_25px_70px_rgba(0,0,0,0.85)] group aspect-[4/3]">
-          <img
-            src="./hero-tattoo.jpeg"
-            alt="VESPER Darkside & Minimal Tattoo Stüdyo Uygulaması — Beylikdüzü"
-            class="w-full h-full object-cover object-center brightness-95 contrast-[1.06] group-hover:scale-[1.02] transition-transform duration-700"
-          />
-          <!-- Kenarlarda koyu atmosferle kaynaşan hafif vinyet -->
-          <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-obsidian/70 via-transparent to-obsidian/20"></div>
-          <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-[11px] text-bone/80">
-            <span class="px-2.5 py-1 rounded-md bg-obsidian/75 backdrop-blur-md border border-white/10">
-              VESPER Studio • Fine-Line &amp; Dark Art
-            </span>
-            <span class="px-2.5 py-1 rounded-md bg-obsidian/75 backdrop-blur-md border border-white/10 text-ash">
-              @vesper.x666
-            </span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- PORTFOLYO & FLASH TASARIMLAR -->
-  <section id="portfolyo" class="py-16 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-medium tracking-tight text-bone">Flash &amp; Portfolyo</h2>
-        <p class="mt-2 text-sm text-ash">Tek kişiye özel uygulanan flash eskizler ve seçilmiş dark-art çalışmalar.</p>
-      </div>
-
-      <!-- Kategori Filtre Sekmeleri -->
-      <div class="flex flex-wrap items-center gap-2" id="filter-buttons">
-        <button onclick="filterGallery('all')" data-filter="all"
-                class="filter-btn active px-4 py-2 rounded-lg text-xs font-medium border border-crimsonGlow/60 bg-crimson/20 text-bone transition-all">
-          Tümü
-        </button>
-        <button onclick="filterGallery('darkside')" data-filter="darkside"
-                class="filter-btn px-4 py-2 rounded-lg text-xs font-medium border border-white/10 bg-white/[0.02] text-ash hover:text-bone transition-all">
-          Darkside
-        </button>
-        <button onclick="filterGallery('minimal')" data-filter="minimal"
-                class="filter-btn px-4 py-2 rounded-lg text-xs font-medium border border-white/10 bg-white/[0.02] text-ash hover:text-bone transition-all">
-          Minimal
-        </button>
-        <button onclick="filterGallery('fineline')" data-filter="fineline"
-                class="filter-btn px-4 py-2 rounded-lg text-xs font-medium border border-white/10 bg-white/[0.02] text-ash hover:text-bone transition-all">
-          Fine-Line
-        </button>
-      </div>
-    </div>
-
-    <!-- Tasarım Kartları Grid -->
-    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
-
-      <!-- Kart 1: Darkside -->
-      <article class="gallery-item glass-card rounded-2xl p-5 flex flex-col justify-between group hover:border-white/20 transition-all" data-category="darkside">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-md text-[11px] bg-white/[0.04] border border-white/[0.08] text-ash">Darkside</span>
-            <span class="text-[11px] text-ash/60 font-mono">#VSP-01</span>
-          </div>
-          <div class="aspect-square rounded-xl bg-[#0D0D0F] border border-white/[0.05] flex items-center justify-center p-6 relative overflow-hidden">
-            <!-- Özel Darkside Kafatası & Güve Flash Çizimi -->
-            <svg class="w-44 h-44 text-bone/90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 200 200" fill="none">
-              <path d="M100 22L100 178" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="3 3"/>
-              <path d="M100 32C68 32 52 56 52 84C52 104 64 114 70 124L72 146H128L130 124C136 114 148 104 148 84C148 56 132 32 100 32Z" stroke="currentColor" stroke-width="1.6"/>
-              <path d="M70 86C70 77 83 77 86 86C83 94 70 94 70 86Z" fill="#0D0D0F" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M130 86C130 77 117 77 114 86C117 94 130 94 130 86Z" fill="#0D0D0F" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M100 98L94 112H106L100 98Z" stroke="currentColor" stroke-width="1.4"/>
-              <path d="M82 146V160M94 146V162M106 146V162M118 146V160" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              <path d="M40 72C26 60 22 44 34 38C46 32 58 48 62 60" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M160 72C174 60 178 44 166 38C154 32 142 48 138 60" stroke="currentColor" stroke-width="1.2"/>
-              <circle cx="100" cy="54" r="7" stroke="#B8334A" stroke-width="1.3"/>
-            </svg>
-          </div>
-          <h3 class="mt-4 text-base font-medium text-bone">Nocturne Skull &amp; Moth</h3>
-          <p class="mt-1 text-xs text-ash leading-relaxed">Önerilen boyut: 8–12 cm • Ön kol veya üst kol iç kısmı.</p>
-        </div>
-        <button onclick="selectDesignForQuote('Nocturne Skull & Moth (#VSP-01)', 'Darkside')"
-                class="mt-5 w-full py-2.5 rounded-lg text-xs font-medium neutral-outline-btn text-bone">
-          Bu Tasarımı Sor
-        </button>
-      </article>
-
-      <!-- Kart 2: Minimal -->
-      <article class="gallery-item glass-card rounded-2xl p-5 flex flex-col justify-between group hover:border-white/20 transition-all" data-category="minimal">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-md text-[11px] bg-white/[0.04] border border-white/[0.08] text-ash">Minimal</span>
-            <span class="text-[11px] text-ash/60 font-mono">#VSP-02</span>
-          </div>
-          <div class="aspect-square rounded-xl bg-[#0D0D0F] border border-white/[0.05] flex items-center justify-center p-6 relative overflow-hidden">
-            <!-- Özel Minimal Hilal & Hançer Çizimi -->
-            <svg class="w-44 h-44 text-bone/90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 200 200" fill="none">
-              <path d="M100 24L106 116L100 128L94 116L100 24Z" stroke="currentColor" stroke-width="1.5"/>
-              <line x1="100" y1="36" x2="100" y2="112" stroke="currentColor" stroke-width="1"/>
-              <path d="M80 128H120" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <line x1="100" y1="128" x2="100" y2="168" stroke="currentColor" stroke-width="2.2"/>
-              <circle cx="100" cy="173" r="3.5" stroke="#B8334A" stroke-width="1.5"/>
-              <path d="M126 56C139 67 143 87 134 103C126 116 111 122 97 120C111 117 121 106 123 91C125 77 119 64 109 56" stroke="currentColor" stroke-width="1.4"/>
-              <circle cx="72" cy="70" r="2" fill="currentColor"/>
-              <path d="M72 60V80M62 70H82" stroke="currentColor" stroke-width="1"/>
-            </svg>
-          </div>
-          <h3 class="mt-4 text-base font-medium text-bone">Crescent &amp; Dagger</h3>
-          <p class="mt-1 text-xs text-ash leading-relaxed">Önerilen boyut: 5–8 cm • Bilek, ense veya köprücük kemiği.</p>
-        </div>
-        <button onclick="selectDesignForQuote('Crescent & Dagger (#VSP-02)', 'Minimal')"
-                class="mt-5 w-full py-2.5 rounded-lg text-xs font-medium neutral-outline-btn text-bone">
-          Bu Tasarımı Sor
-        </button>
-      </article>
-
-      <!-- Kart 3: Fine-Line -->
-      <article class="gallery-item glass-card rounded-2xl p-5 flex flex-col justify-between group hover:border-white/20 transition-all" data-category="fineline">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-md text-[11px] bg-white/[0.04] border border-white/[0.08] text-ash">Fine-Line</span>
-            <span class="text-[11px] text-ash/60 font-mono">#VSP-03</span>
-          </div>
-          <div class="aspect-square rounded-xl bg-[#0D0D0F] border border-white/[0.05] flex items-center justify-center p-6 relative overflow-hidden">
-            <!-- Özel Fine-Line Yılan & Botanik Çizimi -->
-            <svg class="w-44 h-44 text-bone/90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 200 200" fill="none">
-              <path d="M100 26C124 44 74 68 102 92C130 116 74 138 100 166" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-              <path d="M100 26C95 20 105 20 100 26Z" fill="currentColor"/>
-              <path d="M100 18L97 12M100 18L103 12" stroke="#B8334A" stroke-width="1.1"/>
-              <ellipse cx="100" cy="96" rx="34" ry="52" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-              <path d="M68 78C56 72 52 62 62 58C70 55 74 68 68 78Z" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M132 114C144 120 148 130 138 134C130 137 126 124 132 114Z" stroke="currentColor" stroke-width="1.2"/>
-            </svg>
-          </div>
-          <h3 class="mt-4 text-base font-medium text-bone">Ouroboros &amp; Flora</h3>
-          <p class="mt-1 text-xs text-ash leading-relaxed">Önerilen boyut: 7–11 cm • Ön kol yan hat veya omuz arkası.</p>
-        </div>
-        <button onclick="selectDesignForQuote('Ouroboros & Flora (#VSP-03)', 'Fine-Line')"
-                class="mt-5 w-full py-2.5 rounded-lg text-xs font-medium neutral-outline-btn text-bone">
-          Bu Tasarımı Sor
-        </button>
-      </article>
-
-      <!-- Kart 4: Darkside -->
-      <article class="gallery-item glass-card rounded-2xl p-5 flex flex-col justify-between group hover:border-white/20 transition-all" data-category="darkside">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-md text-[11px] bg-white/[0.04] border border-white/[0.08] text-ash">Darkside</span>
-            <span class="text-[11px] text-ash/60 font-mono">#VSP-04</span>
-          </div>
-          <div class="aspect-square rounded-xl bg-[#0D0D0F] border border-white/[0.05] flex items-center justify-center p-6 relative overflow-hidden">
-            <!-- Özel Darkside Gotik Yarasa & Ay Fazları -->
-            <svg class="w-44 h-44 text-bone/90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 200 200" fill="none">
-              <circle cx="100" cy="52" r="14" stroke="currentColor" stroke-width="1.3"/>
-              <path d="M66 52C66 46 71 42 76 42C72 45 72 59 76 62C71 62 66 58 66 52Z" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M134 52C134 46 129 42 124 42C128 45 128 59 124 62C129 62 134 58 134 52Z" stroke="currentColor" stroke-width="1.2"/>
-              <path d="M100 92L94 84L92 98C74 88 46 92 26 112C44 114 54 122 60 132C70 122 82 122 92 130L100 144L108 130C118 122 130 122 140 132C146 122 156 114 174 112C154 92 126 88 108 98L106 84L100 92Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-              <circle cx="96" cy="104" r="1.3" fill="#B8334A"/>
-              <circle cx="104" cy="104" r="1.3" fill="#B8334A"/>
-            </svg>
-          </div>
-          <h3 class="mt-4 text-base font-medium text-bone">Eclipse Bat Sigil</h3>
-          <p class="mt-1 text-xs text-ash leading-relaxed">Önerilen boyut: 9–14 cm • Göğüs üstü, sırt veya ön kol.</p>
-        </div>
-        <button onclick="selectDesignForQuote('Eclipse Bat Sigil (#VSP-04)', 'Darkside')"
-                class="mt-5 w-full py-2.5 rounded-lg text-xs font-medium neutral-outline-btn text-bone">
-          Bu Tasarımı Sor
-        </button>
-      </article>
-
-      <!-- Kart 5: Minimal -->
-      <article class="gallery-item glass-card rounded-2xl p-5 flex flex-col justify-between group hover:border-white/20 transition-all" data-category="minimal">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="px-3 py-1 rounded-md text-[11px] bg-white/[0.04] border border-white/[0.08] text-ash">Minimal</span>
-            <span class="text-[11px] text-ash/60 font-mono">#VSP-05</span>
-          </div>
-          <div class="aspect-square rounded-xl bg-[#0D0D0F] border border-white/[0.05] flex items-center justify-center p-6 relative overflow-hidden">
-            <!-- Özel Minimal Sigil Yıldız & El -->
-            <svg class="w-44 h-44 text-bone/90 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 2
+      <!-- Left: Custom Horned Skull Emblem + Stylized 'vesper' Logo -->
+      <a href="#" class="flex items-center gap-3 group flex-shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-cardDark border border-borderThin group-hover:border-crimsonAccent/60 flex items-center justify-center transition-colors">
+          <svg class="w-6 h-6 text-boneWhite" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 14C6 10 5 5 8 3C8 7 10 10 13 12" />
+            <path d="M26 14C30 10 31 5 28 3C28 7 26 10 23 12" />
+            <polygon points="18,9 25,14 23,22 20,25 20,29 16,29 16,25 13,22 11,14" />
