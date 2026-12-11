@@ -4,15 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VESPER — Darkside &amp; Minimal Tattoo | Beylikdüzü / İstanbul</title>
-  <meta name="description" content="Kişiye özel dark-art, fine-line ve minimal dövme tasarımları. Beylikdüzü, İstanbul. WhatsApp ve DM üzerinden hızlı fiyat & randevu (@vesper.x666)." />
-  <meta name="keywords" content="Beylikdüzü dövme, Beylikdüzü minimal tattoo, Beylikdüzü darkside dövme, İstanbul fine-line tattoo, VESPER tattoo, vesper.x666" />
-
-  <!-- Google Fonts: Bodoni Moda (High-Contrast Editorial Serif) & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -26,7 +20,6 @@
             borderThin: '#222226',
             boneWhite: '#F4F4F5',
             ashGray: '#9CA3AF',
-            deepViolet: '#3B185F',
             deepCrimson: '#5C162E',
             crimsonAccent: '#8B1E3F',
           },
@@ -38,90 +31,104 @@
       }
     }
   </script>
-
   <style>
-    body {
-      background-color: #09090B;
-      color: #F4F4F5;
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-
-    .ink-noise::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 50;
-      opacity: 0.025;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    }
-
+    body { background-color: #09090B; color: #F4F4F5; font-family: 'Inter', sans-serif; }
     .hero-atmosphere {
       background-color: #09090B;
       background-image:
         radial-gradient(circle at 8% 88%, rgba(59, 24, 95, 0.28) 0%, rgba(9, 9, 11, 0) 48%),
         radial-gradient(circle at 92% 14%, rgba(92, 22, 46, 0.30) 0%, rgba(9, 9, 11, 0) 50%);
     }
-
     .btn-crimson {
-      background: linear-gradient(135deg, rgba(92, 22, 46, 0.42) 0%, rgba(17, 17, 20, 0.95) 100%);
-      border: 1px solid rgba(157, 34, 71, 0.65);
-      box-shadow: 0 0 22px rgba(92, 22, 46, 0.25);
+      background: linear-gradient(135deg, rgba(92, 22, 46, 0.48) 0%, rgba(17, 17, 20, 0.95) 100%);
+      border: 1px solid rgba(157, 34, 71, 0.7);
     }
     .btn-crimson:hover {
-      background: linear-gradient(135deg, rgba(122, 28, 60, 0.6) 0%, rgba(24, 24, 29, 0.98) 100%);
-      border-color: rgba(190, 49, 92, 0.85);
-      box-shadow: 0 0 28px rgba(139, 30, 63, 0.38);
+      background: linear-gradient(135deg, rgba(122, 28, 60, 0.65) 0%, rgba(24, 24, 29, 0.98) 100%);
     }
-
-    .flash-card:hover .flash-art {
-      transform: scale(1.05);
-      filter: drop-shadow(0 0 14px rgba(139, 30, 63, 0.38));
-    }
-    .flash-art {
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
-    }
-
-    .faq-body {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s ease;
-    }
-    .faq-item.open .faq-body {
-      grid-template-rows: 1fr;
-    }
-    .faq-inner {
-      overflow: hidden;
-    }
-
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #09090B;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #222226;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #5C162E;
-    }
+    .flash-card:hover .flash-art { transform: scale(1.06); }
+    .flash-art { transition: transform 0.35s ease; }
   </style>
 </head>
-<body class="ink-noise antialiased selection:bg-deepCrimson selection:text-white">
+<body class="antialiased">
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 w-[92%] max-w-md">
-    <div class="bg-[#141418]/95 backdrop-blur-md border border-crimsonAccent/70 text-boneWhite px-4 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
-      <span class="w-7 h-7 rounded-full bg-deepCrimson/40 border border-crimsonAccent flex items-center justify-center text-rose-300 flex-shrink-0">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-        </svg>
-      </span>
-      <p id="toast-text" class="text-xs sm:text-sm font-normal text-boneWhite leading-snug"></p>
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#09090B]/95 backdrop-blur-md border-b border-borderThin">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-cardDark border border-borderThin flex items-center justify-center">
+          <svg class="w-6 h-6 text-boneWhite" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M10 14C6 10 5 5 8 3C8 7 10 10 13 12M26 14C30 10 31 5 28 3C28 7 26 10 23 12" />
+            <polygon points="18,9 25,14 23,22 20,25 20,29 16,29 16,25 13,22 11,14" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-xl font-light tracking-[0.16em] text-boneWhite lowercase">vesper</div>
+          <div class="text-[9px] tracking-[0.18em] text-ashGray uppercase">DARKSIDE &amp; MINIMAL TATTOO</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-medium text-ashGray">
+        <a href="#portfolyo" class="hover:text-boneWhite">Flash &amp; Portfolyo</a>
+        <a href="#fiyat-hesaplama" class="hover:text-boneWhite">Fiyat Hesaplama</a>
+        <a href="#hijyen" class="hover:text-boneWhite">Hijyen &amp; Süreç</a>
+        <a href="#iletisim" class="hover:text-boneWhite">İletişim</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://instagram.com/vesper.x666" target="_blank" class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cardDark border border-borderThin text-xs text-boneWhite">
+          <span>@vesper.x666</span>
+        </a>
+        <a href="https://wa.me/905468688788?text=Merhaba%20VESPER%20(%40vesper.x666)%2C%20randevu%20almak%20istiyorum." target="_blank" class="btn-crimson px-4 py-2.5 rounded-xl text-xs font-medium text-boneWhite">
+          Randevu Al &amp; WhatsApp
+        </a>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <!-- 1. TOP
+  <!-- HERO -->
+  <section class="hero-atmosphere border-b border-borderThin py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <div>
+          <h1 class="font-editorial text-6xl sm:text-7xl lg:text-[82px] font-bold tracking-[0.04em] text-boneWhite leading-none">VESPER</h1>
+          <p class="font-editorial text-xl sm:text-2xl font-semibold tracking-[0.06em] text-boneWhite/95 uppercase mt-2">DARKSIDE &amp; MINIMAL TATTOO</p>
+        </div>
+        <p class="text-sm sm:text-base text-ashGray leading-relaxed max-w-md font-light">
+          Kişiye özel dark-art, fine-line ve minimal dövme tasarımları.<br />Beylikdüzü, İstanbul.
+        </p>
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a href="#fiyat-hesaplama" class="btn-crimson px-5 py-3 rounded-xl text-xs sm:text-sm font-medium text-boneWhite">Hızlı Fiyat &amp; Randevu Al</a>
+          <a href="#portfolyo" class="px-5 py-3 rounded-xl bg-cardDark border border-borderThin text-xs sm:text-sm font-medium text-boneWhite">Tasarımları İncele</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 pt-2 text-[11px] text-ashGray">
+          <span class="px-3 py-1.5 rounded-full bg-cardDark border border-borderThin">📍 Beylikdüzü / İstanbul</span>
+          <a href="tel:+905468688788" class="px-3 py-1.5 rounded-full bg-cardDark border border-borderThin hover:text-boneWhite">📞 0546 868 87 88</a>
+          <a href="https://instagram.com/vesper.x666" target="_blank" class="px-3 py-1.5 rounded-full bg-cardDark border border-borderThin hover:text-boneWhite">💬 @vesper.x666</a>
+        </div>
+      </div>
+
+      <!-- RIGHT STUDIO PHOTO -->
+      <div class="lg:col-span-6">
+        <div class="relative rounded-2xl overflow-hidden border border-borderThin bg-[#0D0D10] shadow-2xl aspect-[4/3]">
+          <img src="./hero-tattoo.jpeg" alt="VESPER Tattoo Studio Beylikdüzü" class="w-full h-full object-cover object-center" />
+          <div class="absolute inset-0 bg-gradient-to-t from-matteBlack/70 via-transparent to-transparent"></div>
+          <div class="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-[11px] text-boneWhite/85">
+            <span class="px-2.5 py-1 rounded-md bg-matteBlack/80 border border-white/10">VESPER Studio • Fine-Line &amp; Dark Art</span>
+            <span class="px-2.5 py-1 rounded-md bg-matteBlack/80 border border-white/10 text-ashGray">@vesper.x666</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASH & PORTFOLYO (12 DESIGNS + CUSTOM CARD) -->
+  <section id="portfolyo" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-borderThin">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-10">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-boneWhite">Flash &amp; Portfolyo Koleksiyonu</h2>
+          <p class="text-xs sm:text-sm text-ashGray mt-1">Seçtiğin tasarımı tek tıkla fiyat hesaplayıcıya aktarabilirsin.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterCards('all', this)" class="f-btn px-4 py-2 rounded-xl text-xs font-medium bg-
