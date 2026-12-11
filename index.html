@@ -47,7 +47,6 @@
       overflow-x: hidden;
     }
 
-    /* Subtle dark ink grain overlay */
     .ink-noise::before {
       content: "";
       position: fixed;
@@ -58,7 +57,6 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* Hero Dual Corner Radial Glows matching reference image */
     .hero-atmosphere {
       background-color: #09090B;
       background-image:
@@ -66,7 +64,6 @@
         radial-gradient(circle at 92% 14%, rgba(92, 22, 46, 0.30) 0%, rgba(9, 9, 11, 0) 50%);
     }
 
-    /* Crimson Glow Button */
     .btn-crimson {
       background: linear-gradient(135deg, rgba(92, 22, 46, 0.42) 0%, rgba(17, 17, 20, 0.95) 100%);
       border: 1px solid rgba(157, 34, 71, 0.65);
@@ -78,16 +75,14 @@
       box-shadow: 0 0 28px rgba(139, 30, 63, 0.38);
     }
 
-    /* Flash Card Hover SVG Animation */
     .flash-card:hover .flash-art {
-      transform: scale(1.045);
-      filter: drop-shadow(0 0 14px rgba(139, 30, 63, 0.35));
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 14px rgba(139, 30, 63, 0.38));
     }
     .flash-art {
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
     }
 
-    /* Accordion Transition */
     .faq-body {
       display: grid;
       grid-template-rows: 0fr;
@@ -100,7 +95,6 @@
       overflow: hidden;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -130,14 +124,4 @@
     </div>
   </div>
 
-  <!-- 1. TOP NAVBAR -->
-  <header class="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-md border-b border-borderThin">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-
-      <!-- Left: Custom Horned Skull Emblem + Stylized 'vesper' Logo -->
-      <a href="#" class="flex items-center gap-3 group flex-shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-cardDark border border-borderThin group-hover:border-crimsonAccent/60 flex items-center justify-center transition-colors">
-          <svg class="w-6 h-6 text-boneWhite" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 14C6 10 5 5 8 3C8 7 10 10 13 12" />
-            <path d="M26 14C30 10 31 5 28 3C28 7 26 10 23 12" />
-            <polygon points="18,9 25,14 23,22 20,25 20,29 16,29 16,25 13,22 11,14" />
+  <!-- 1. TOP
