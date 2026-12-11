@@ -3,10 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VESPER — Darkside &amp; Minimal Tattoo | Beylikdüzü / İstanbul</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- =========================================================================
+       SEO & META ETİKETLERİ (Beylikdüzü Dövme & İstanbul Darkside/Minimal Tattoo)
+  ========================================================================== -->
+  <title>VESPER | Darkside & Minimal Tattoo — Beylikdüzü, İstanbul (@vesper.x666)</title>
+  <meta name="description" content="VESPER — Beylikdüzü, İstanbul'da kişiye özel dark-art, fine-line ve minimal dövme tasarımları. Aklındaki dövme fikrini ve referans görselini WhatsApp üzerinden paylaş, kişiye özel fiyat teklifi al." />
+  <meta name="keywords" content="Beylikdüzü dövme, Beylikdüzü tattoo, İstanbul minimal tattoo, darkside tattoo İstanbul, VESPER tattoo, vesper.x666, Beylikdüzü dövme fiyat al" />
+  <meta name="author" content="VESPER Tattoo" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Sosyal Medya Önizlemesi -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VESPER | Darkside & Minimal Tattoo — Beylikdüzü, İstanbul" />
+  <meta property="og:description" content="Kişiye özel dark-art, fine-line ve minimal dövme tasarımları. WhatsApp üzerinden kişiye özel fiyat teklifi al." />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="VESPER" />
+
+  <!-- Yapısal Veri (JSON-LD LocalBusiness — Beylikdüzü / İstanbul) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TattooParlor",
+    "name": "VESPER",
+    "description": "Beylikdüzü, İstanbul merkezli kişiye özel dark-art, fine-line ve minimal dövme stüdyosu.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Beylikdüzü",
+      "addressRegion": "İstanbul",
+      "addressCountry": "TR"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Beylikdüzü" },
+      { "@type": "City", "name": "İstanbul" }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/vesper.x666"
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,82 +56,1179 @@
       theme: {
         extend: {
           colors: {
-            matteBlack: '#09090B',
-            cardDark: '#111114',
-            cardHover: '#16161B',
-            borderThin: '#222226',
-            boneWhite: '#F4F4F5',
-            ashGray: '#9CA3AF',
-            deepCrimson: '#5C162E',
-            crimsonAccent: '#8B1E3F',
+            obsidian: '#090809',
+            surface: '#121113',
+            surfaceLight: '#181619',
+            borderDark: '#262226',
+            crimson: {
+              DEFAULT: '#691423',
+              hover: '#831B2D',
+              border: '#8E2437',
+              glow: '#3B0E18',
+              pill: '#381018'
+            },
+            crisp: '#F5F3F4',
+            silver: '#9C969A',
           },
           fontFamily: {
-            editorial: ['"Bodoni Moda"', 'serif'],
-            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          letterSpacing: {
+            widestPlus: '0.22em',
           }
         }
       }
-    }
+    };
   </script>
+
   <style>
-    body { background-color: #09090B; color: #F4F4F5; font-family: 'Inter', sans-serif; }
+    :root {
+      --bg-obsidian: #090809;
+      --bg-surface: #121113;
+      --crimson-primary: #691423;
+      --crimson-hover: #831B2D;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F5F3F4;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Referans görseldeki atmosferik bordo-obsidyen radyal ışık geçişi */
     .hero-atmosphere {
-      background-color: #09090B;
-      background-image:
-        radial-gradient(circle at 8% 88%, rgba(59, 24, 95, 0.28) 0%, rgba(9, 9, 11, 0) 48%),
-        radial-gradient(circle at 92% 14%, rgba(92, 22, 46, 0.30) 0%, rgba(9, 9, 11, 0) 50%);
+      background:
+        radial-gradient(circle at 22% 38%, rgba(88, 16, 31, 0.34) 0%, rgba(45, 12, 20, 0.16) 36%, rgba(9, 8, 9, 0) 70%),
+        radial-gradient(circle at 82% 45%, rgba(74, 14, 27, 0.25) 0%, rgba(9, 8, 9, 0) 65%),
+        linear-gradient(180deg, #0D090B 0%, #090809 100%);
     }
-    .btn-crimson {
-      background: linear-gradient(135deg, rgba(92, 22, 46, 0.48) 0%, rgba(17, 17, 20, 0.95) 100%);
-      border: 1px solid rgba(157, 34, 71, 0.7);
+
+    .crimson-btn {
+      background-color: #691423;
+      border: 1px solid rgba(220, 95, 118, 0.28);
+      box-shadow: 0 10px 28px -8px rgba(105, 20, 35, 0.65);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .btn-crimson:hover {
-      background: linear-gradient(135deg, rgba(122, 28, 60, 0.65) 0%, rgba(24, 24, 29, 0.98) 100%);
+
+    .crimson-btn:hover {
+      background-color: #831B2D;
+      border-color: rgba(240, 120, 142, 0.45);
+      transform: translateY(-1px);
     }
-    .flash-card:hover .flash-art { transform: scale(1.06); }
-    .flash-art { transition: transform 0.35s ease; }
+
+    .crimson-btn:active {
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090809;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262226;
+      border-radius: 3px;
+    }
+
+    ::selection {
+      background: #691423;
+      color: #F5F3F4;
+    }
   </style>
 </head>
-<body class="antialiased">
 
-  <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 bg-[#09090B]/95 backdrop-blur-md border-b border-borderThin">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-cardDark border border-borderThin flex items-center justify-center">
-          <svg class="w-6 h-6 text-boneWhite" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M10 14C6 10 5 5 8 3C8 7 10 10 13 12M26 14C30 10 31 5 28 3C28 7 26 10 23 12" />
-            <polygon points="18,9 25,14 23,22 20,25 20,29 16,29 16,25 13,22 11,14" />
+<body class="bg-obsidian text-crisp min-h-screen flex flex-col">
+
+  <!-- Özel Bildirim Alanı (alert() kullanılmaz) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =========================================================================
+       1. ÜST NAVİGASYON BARI (Referans Görseldeki Amblem + Wordmark + Bordo CTA)
+  ========================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-borderDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      
+      <!-- Sol: Gotik Boynuzlu/Geometrik Amblem + "vespeя" Logosu -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none shrink-0">
+        <!-- Minimalist Gotik Sigil İkonu -->
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center text-crisp group-hover:text-rose-300 transition-colors">
+          <svg viewBox="0 0 36 36" fill="none" class="w-8 h-8" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M9 6C7.5 11 9.5 15.5 13 18M27 6C28.5 11 26.5 15.5 23 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 14L18 29L24 14L18 18.5L12 14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M18 8V14M15.5 11H20.5" stroke="#B9384F" stroke-width="1.3" stroke-linecap="round"/>
           </svg>
         </div>
-        <div>
-          <div class="text-xl font-light tracking-[0.16em] text-boneWhite lowercase">vesper</div>
-          <div class="text-[9px] tracking-[0.18em] text-ashGray uppercase">DARKSIDE &amp; MINIMAL TATTOO</div>
+        <div class="leading-tight">
+          <span class="block text-xl sm:text-[22px] font-semibold tracking-wider text-crisp">
+            vespe<span class="inline-block transform -scale-x-100">r</span>
+          </span>
+          <span class="block text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-silver">
+            VESPER • DARKSIDE &amp; MINIMAL TATTOO
+          </span>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-7 text-xs font-medium text-ashGray">
-        <a href="#portfolyo" class="hover:text-boneWhite">Flash &amp; Portfolyo</a>
-        <a href="#fiyat-hesaplama" class="hover:text-boneWhite">Fiyat Hesaplama</a>
-        <a href="#hijyen" class="hover:text-boneWhite">Hijyen &amp; Süreç</a>
-        <a href="#iletisim" class="hover:text-boneWhite">İletişim</a>
+      <!-- Orta: Masaüstü Navigasyon Bağlantıları -->
+      <nav aria-label="Ana Menü" class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-silver">
+        <a href="#portfolyo" class="hover:text-crisp transition-colors">Portfolyo</a>
+        <a href="#fiyat-al" class="hover:text-crisp transition-colors">Fiyat Teklifi Al</a>
+        <a href="#hijyen-surec" class="hover:text-crisp transition-colors">Hijyen &amp; Süreç</a>
+        <a href="#iletisim" class="hover:text-crisp transition-colors">İletişim</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <a href="https://instagram.com/vesper.x666" target="_blank" class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cardDark border border-borderThin text-xs text-boneWhite">
-          <span>@vesper.x666</span>
+      <!-- Sağ: Instagram Rozeti + Bordo "Dövme İçin Fiyat Al" Butonu -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="https://www.instagram.com/vesper.x666" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-surface border border-borderDark hover:border-silver/40 transition-colors text-left">
+          <!-- Instagram İkonu -->
+          <svg class="w-4 h-4 text-silver shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+          </svg>
+          <div class="leading-none">
+            <span class="block text-[9px] text-silver">Instagram</span>
+            <span class="block text-xs font-medium text-crisp mt-0.5">@vesper.x666</span>
+          </div>
         </a>
-        <a href="https://wa.me/905468688788?text=Merhaba%20VESPER%20(%40vesper.x666)%2C%20randevu%20almak%20istiyorum." target="_blank" class="btn-crimson px-4 py-2.5 rounded-xl text-xs font-medium text-boneWhite">
-          Randevu Al &amp; WhatsApp
+
+        <a href="#fiyat-al" class="crimson-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold text-crisp">
+          <span>Dövme İçin Fiyat Al</span>
+        </a>
+      </div>
+
+      <!-- Mobil Menü Butonu -->
+      <button id="mobile-menu-btn" type="button" aria-label="Menüyü Aç" class="lg:hidden p-2.5 rounded-lg bg-surface border border-borderDark text-crisp hover:border-silver/40">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobil Açılır Menü -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface border-b border-borderDark px-4 py-4 space-y-3">
+      <div class="flex flex-col space-y-2.5 text-sm text-silver">
+        <a href="#portfolyo" class="mobile-nav-link py-1.5 hover:text-crisp">Portfolyo</a>
+        <a href="#fiyat-al" class="mobile-nav-link py-1.5 hover:text-crisp">Fiyat Teklifi Al</a>
+        <a href="#hijyen-surec" class="mobile-nav-link py-1.5 hover:text-crisp">Hijyen &amp; Süreç</a>
+        <a href="#iletisim" class="mobile-nav-link py-1.5 hover:text-crisp">İletişim</a>
+      </div>
+      <div class="pt-3 border-t border-borderDark flex flex-col sm:flex-row gap-2.5">
+        <a href="https://www.instagram.com/vesper.x666" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-lg bg-obsidian border border-borderDark text-xs text-center text-crisp">
+          Instagram @vesper.x666 ↗
+        </a>
+        <a href="#fiyat-al" class="mobile-nav-link flex-1 py-2.5 px-4 rounded-lg crimson-btn text-xs font-semibold text-center text-crisp">
+          Dövme İçin Fiyat Al
         </a>
       </div>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero-atmosphere border-b border-borderThin py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-6 space-y-6">
+  <main id="top" class="flex-1">
+    <!-- =========================================================================
+         2. ASİMETRİK İKİ KOLONLU HERO BÖLÜMÜ (Referans Görselle Birebir Uyumlu)
+    ========================================================================== -->
+    <section class="hero-atmosphere border-b border-borderDark py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- SOL KOLON: Konum Rozeti, VESPER Tipografisi, CTA Butonları & Durum Hapları -->
+        <div class="lg:col-span-6 animate-fade-up">
+          <!-- Bordo Konum Rozeti -->
+          <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-crimson-pill border border-crimson-border/40 mb-5">
+            <span class="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-rose-200/90">
+              BEYLİKDÜZÜ, İSTANBUL
+            </span>
+          </div>
+
+          <!-- Büyük Serif Başlık -->
+          <h1 class="font-serif text-6xl sm:text-7xl xl:text-[84px] font-semibold tracking-wider uppercase text-crisp leading-[0.95]">
+            VESPER
+          </h1>
+
+          <!-- Tarz Alt Başlığı -->
+          <p class="text-sm sm:text-base md:text-lg tracking-widestPlus uppercase text-crisp/90 font-normal mt-3">
+            DARKSIDE &amp; MINIMAL TATTOO
+          </p>
+
+          <!-- Kısa Açıklama -->
+          <p class="text-sm sm:text-[15px] text-silver max-w-md mt-5 leading-relaxed font-light">
+            Kişiye özel dark-art, fine-line ve minimal dövme tasarımları. Beylikdüzü, İstanbul.
+          </p>
+
+          <!-- Yan Yana İki Ana Buton -->
+          <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <a href="#fiyat-al" class="crimson-btn inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-semibold text-crisp">
+              <!-- WhatsApp İkonu -->
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>Dövme İçin Fiyat Al</span>
+            </a>
+
+            <a href="#portfolyo" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-surface/90 border border-borderDark hover:border-silver/40 text-xs sm:text-sm font-medium text-crisp transition-colors">
+              Çalışmaları İncele
+            </a>
+          </div>
+
+          <!-- Alt Bilgi Hapları (Sahte telefon numarası olmadan dinamik durum göstergesi) -->
+          <div class="mt-7 flex flex-wrap items-center gap-2.5">
+            <!-- Konum Hapı -->
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface/90 border border-borderDark text-[11px] text-silver">
+              <svg class="w-3.5 h-3.5 text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Beylikdüzü / İstanbul</span>
+            </span>
+
+            <!-- Dinamik WhatsApp Hattı Hapı (Numara girilmediyse uydurma numara göstermez) -->
+            <span id="hero-phone-pill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface/90 border border-borderDark text-[11px] text-silver">
+              <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span id="hero-phone-text">WhatsApp Teklif Hattı</span>
+            </span>
+
+            <!-- İletişim Kanalı Hapı -->
+            <a href="https://www.instagram.com/vesper.x666" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface/90 border border-borderDark hover:border-silver/40 text-[11px] text-silver hover:text-crisp transition-colors">
+              <svg class="w-3.5 h-3.5 text-silver shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>İletişim: WhatsApp &amp; DM</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- SAĞ KOLON: Referans Görseldeki Çerçeveli Vitrin Alanı (Sahte Stok Fotoğraf Yok) -->
+        <div class="lg:col-span-6">
+          <div id="hero-showcase-card" class="relative aspect-[16/10] w-full rounded-2xl bg-surface border border-borderDark overflow-hidden shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85)] flex flex-col justify-between p-6 sm:p-8 group">
+            
+            <!-- GERÇEK STÜDYO / ÖNE ÇIKAN DÖVME FOTOĞRAFI İÇİN:
+                 Aşağıdaki src="" içine fotoğraf yolunu yazın ve "hidden" sınıfını kaldırın -->
+            <img id="hero-real-img" src="" alt="VESPER Studio Beylikdüzü Öne Çıkan Çalışma" class="hidden absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+
+            <!-- Arka Plan İnce Mimari Çizgiler -->
+            <div id="hero-empty-frame" class="absolute inset-0 pointer-events-none flex items-center justify-center">
+              <div class="w-[86%] h-[82%] rounded-xl border border-white/[0.06] flex items-center justify-center relative">
+                <!-- İnce Gotik Merkez Amblem Filigranı -->
+                <svg viewBox="0 0 120 120" fill="none" class="w-28 h-28 text-white/[0.06]" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1"/>
+                  <path d="M35 28C31 43 37 56 47 63M85 28C89 43 83 56 73 63" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M44 48L60 92L76 48L60 61L44 48Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Üst Bilgi Şeridi -->
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-sm border border-borderDark text-[10px] tracking-[0.16em] uppercase text-silver">
+                VESPER STUDIO — BEYLİKDÜZÜ
+              </span>
+              <span class="px-2.5 py-1 rounded-full bg-crimson-pill/90 border border-crimson-border/40 text-[10px] tracking-wider uppercase text-rose-200">
+                @vesper.x666
+              </span>
+            </div>
+
+            <!-- Orta Bilgi (Gerçek fotoğraf yüklenene kadar temiz mimari vitrin alanı) -->
+            <div id="hero-empty-caption" class="relative z-10 text-center my-auto px-4">
+              <p class="font-serif italic text-xl sm:text-2xl text-crisp/85">
+                Gerçek Stüdyo &amp; Öne Çıkan Çalışma Vitrin Alanı
+              </p>
+              <p class="text-xs text-silver/80 mt-1.5 max-w-sm mx-auto font-light">
+                Sahte örnek görsel kullanılmamıştır. Sanatçının gerçek stüdyo veya öne çıkan dövme fotoğrafı bu alana yerleştirilir.
+              </p>
+            </div>
+
+            <!-- Alt Bilgi Şeridi -->
+            <div class="relative z-10 flex items-center justify-between text-[11px] text-silver/80 bg-obsidian/70 backdrop-blur-sm px-3.5 py-2 rounded-xl border border-borderDark">
+              <span>Darkside • Fine-Line • Minimal</span>
+              <span class="text-crisp/90 font-medium">Kişiye Özel Tasarım</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. ÇALIŞMALAR & PORTFOLYO (Referans Görseldeki Kategori Hapları + 3'lü Izgara)
+    ========================================================================== -->
+    <section id="portfolyo" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-borderDark">
+      <div class="max-w-7xl mx-auto">
+        
+        <!-- Başlık ve Sanatçı Önizleme Modu Butonu -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-crisp">
+              Çalışmalar &amp; Portfolyo
+            </h2>
+            <p class="text-xs sm:text-sm text-silver mt-1 font-light">
+              Gerçek dövme çalışmalarının sergileneceği arşiv galerisi.
+            </p>
+          </div>
+
+          <button id="toggle-artist-mode" type="button" class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface border border-borderDark hover:border-crimson-border text-xs text-silver hover:text-crisp transition-colors">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            <span>Sanatçı Fotoğraf Test Modu</span>
+          </button>
+        </div>
+
+        <!-- Sanatçı Canlı Fotoğraf Test Paneli (Hero + 6 Portföy Kartı İçin) -->
+        <div id="artist-mode-panel" class="hidden mb-8 p-5 rounded-2xl bg-surface border border-crimson-border/50">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-crisp">
+                Sanatçı Fotoğraf Önizleme Aracı
+              </p>
+              <p class="text-xs text-silver mt-1">
+                Gerçek dövme fotoğraflarınızı seçerek vitrin ve portföy kartlarında nasıl göründüğünü anında test edebilirsiniz. (Kalıcı yayın için HTML içindeki ilgili <code class="text-rose-300">src=""</code> alanına görsel yolunu ekleyin.)
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <select id="artist-slot-select" class="px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-xs text-crisp focus:outline-none focus:border-crimson-border">
+                <option value="hero">Hero Vitrin Fotoğrafı</option>
+                <option value="0">Çalışma 01 (Darkside)</option>
+                <option value="1">Çalışma 02 (Minimal)</option>
+                <option value="2">Çalışma 03 (Fine-Line)</option>
+                <option value="3">Çalışma 04 (Darkside)</option>
+                <option value="4">Çalışma 05 (Minimal)</option>
+                <option value="5">Çalışma 06 (Custom)</option>
+              </select>
+
+              <label class="cursor-pointer crimson-btn px-4 py-2 rounded-xl text-xs font-semibold text-crisp">
+                Fotoğraf Seç
+                <input id="artist-file-input" type="file" accept="image/*" class="hidden" />
+              </label>
+
+              <button id="artist-reset-btn" type="button" class="px-3.5 py-2 rounded-xl bg-obsidian border border-borderDark text-xs text-silver hover:text-crisp transition-colors">
+                Tümünü Sıfırla
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kategori Filtre Hapları (Referans Görseldeki Stil) -->
+        <div id="portfolio-filters" class="flex flex-wrap items-center gap-2.5 mb-8">
+          <button type="button" data-filter="all" class="filter-pill px-4 py-1.5 rounded-full bg-surfaceLight border border-silver/40 text-xs font-medium text-crisp transition-all">
+            Tümü
+          </button>
+          <button type="button" data-filter="darkside" class="filter-pill px-4 py-1.5 rounded-full bg-surface border border-borderDark hover:border-silver/30 text-xs font-medium text-silver transition-all">
+            Darkside
+          </button>
+          <button type="button" data-filter="minimal" class="filter-pill px-4 py-1.5 rounded-full bg-surface border border-borderDark hover:border-silver/30 text-xs font-medium text-silver transition-all">
+            Minimal
+          </button>
+          <button type="button" data-filter="fineline" class="filter-pill px-4 py-1.5 rounded-full bg-surface border border-borderDark hover:border-silver/30 text-xs font-medium text-silver transition-all">
+            Fine-Line
+          </button>
+          <button type="button" data-filter="custom" class="filter-pill px-4 py-1.5 rounded-full bg-surface border border-borderDark hover:border-silver/30 text-xs font-medium text-silver transition-all">
+            Custom
+          </button>
+        </div>
+
+        <!-- 3 Kolonlu Portföy Izgarası (Sahte Stok Fotoğraf Yok — Gerçek Çalışmalar İçin Hazır) -->
+        <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          
+          <!-- KART 01 -->
+          <article class="portfolio-card group relative aspect-[4/5] rounded-2xl bg-surface border border-borderDark hover:border-crimson-border/60 overflow-hidden flex flex-col justify-between p-5 transition-colors" data-category="darkside" data-slot="0">
+            <img src="" alt="VESPER Darkside Tattoo Çalışma 01" class="card-img hidden absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-borderDark text-[10px] uppercase tracking-wider text-silver">Darkside</span>
+              <span class="text-[11px] font-mono text-silver/60">01</span>
+            </div>
+            <div class="card-empty relative z-10 my-auto text-center px-3">
+              <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-obsidian border border-borderDark flex items-center justify-center text-silver/60">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </div>
+              <p class="font-serif italic text-lg text-crisp/80">Gerçek Çalışma Fotoğrafı Eklenecek</p>
+              <p class="text-[11px] text-silver/60 mt-1">VESPER Arşiv • Beylikdüzü</p>
+            </div>
+            <div class="card-footer relative z-10 flex items-center justify-between text-[11px] text-silver/75 pt-3 border-t border-borderDark">
+              <span>@vesper.x666</span>
+              <a href="#fiyat-al" class="text-rose-300 hover:underline">Benzer Tasarım Sor →</a>
+            </div>
+          </article>
+
+          <!-- KART 02 -->
+          <article class="portfolio-card group relative aspect-[4/5] rounded-2xl bg-surface border border-borderDark hover:border-crimson-border/60 overflow-hidden flex flex-col justify-between p-5 transition-colors" data-category="minimal" data-slot="1">
+            <img src="" alt="VESPER Minimal Tattoo Çalışma 02" class="card-img hidden absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-borderDark text-[10px] uppercase tracking-wider text-silver">Minimal</span>
+              <span class="text-[11px] font-mono text-silver/60">02</span>
+            </div>
+            <div class="card-empty relative z-10 my-auto text-center px-3">
+              <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-obsidian border border-borderDark flex items-center justify-center text-silver/60">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </div>
+              <p class="font-serif italic text-lg text-crisp/80">Gerçek Çalışma Fotoğrafı Eklenecek</p>
+              <p class="text-[11px] text-silver/60 mt-1">VESPER Arşiv • Beylikdüzü</p>
+            </div>
+            <div class="card-footer relative z-10 flex items-center justify-between text-[11px] text-silver/75 pt-3 border-t border-borderDark">
+              <span>@vesper.x666</span>
+              <a href="#fiyat-al" class="text-rose-300 hover:underline">Benzer Tasarım Sor →</a>
+            </div>
+          </article>
+
+          <!-- KART 03 -->
+          <article class="portfolio-card group relative aspect-[4/5] rounded-2xl bg-surface border border-borderDark hover:border-crimson-border/60 overflow-hidden flex flex-col justify-between p-5 transition-colors" data-category="fineline" data-slot="2">
+            <img src="" alt="VESPER Fine-Line Tattoo Çalışma 03" class="card-img hidden absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-borderDark text-[10px] uppercase tracking-wider text-silver">Fine-Line</span>
+              <span class="text-[11px] font-mono text-silver/60">03</span>
+            </div>
+            <div class="card-empty relative z-10 my-auto text-center px-3">
+              <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-obsidian border border-borderDark flex items-center justify-center text-silver/60">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </div>
+              <p class="font-serif italic text-lg text-crisp/80">Gerçek Çalışma Fotoğrafı Eklenecek</p>
+              <p class="text-[11px] text-silver/60 mt-1">VESPER Arşiv • Beylikdüzü</p>
+            </div>
+            <div class="card-footer relative z-10 flex items-center justify-between text-[11px] text-silver/75 pt-3 border-t border-borderDark">
+              <span>@vesper.x666</span>
+              <a href="#fiyat-al" class="text-rose-300 hover:underline">Benzer Tasarım Sor →</a>
+            </div>
+          </article>
+
+          <!-- KART 04 -->
+          <article class="portfolio-card group relative aspect-[4/5] rounded-2xl bg-surface border border-borderDark hover:border-crimson-border/60 overflow-hidden flex flex-col justify-between p-5 transition-colors" data-category="darkside" data-slot="3">
+            <img src="" alt="VESPER Darkside Tattoo Çalışma 04" class="card-img hidden absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-borderDark text-[10px] uppercase tracking-wider text-silver">Darkside</span>
+              <span class="text-[11px] font-mono text-silver/60">04</span>
+            </div>
+            <div class="card-empty relative z-10 my-auto text-center px-3">
+              <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-obsidian border border-borderDark flex items-center justify-center text-silver/60">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </div>
+              <p class="font-serif italic text-lg text-crisp/80">Gerçek Çalışma Fotoğrafı Eklenecek</p>
+              <p class="text-[11px] text-silver/60 mt-1">VESPER Arşiv • Beylikdüzü</p>
+            </div>
+            <div class="card-footer relative z-10 flex items-center justify-between text-[11px] text-silver/75 pt-3 border-t border-borderDark">
+              <span>@vesper.x666</span>
+              <a href="#fiyat-al" class="text-rose-300 hover:underline">Benzer Tasarım Sor →</a>
+            </div>
+          </article>
+
+          <!-- KART 05 -->
+          <article class="portfolio-card group relative aspect-[4/5] rounded-2xl bg-surface border border-borderDark hover:border-crimson-border/60 overflow-hidden flex flex-col justify-between p-5 transition-colors" data-category="minimal" data-slot="4">
+            <img src="" alt="VESPER Minimal Tattoo Çalışma 05" class="card-img hidden absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-borderDark text-[10px] uppercase tracking-wider text-silver">Minimal</span>
+              <span class="text-[11px] font-mono text-silver/60">05</span>
+            </div>
+            <div class="card-empty relative z-10 my-auto text-center px-3">
+              <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-obsidian border border-borderDark flex items-center justify-center text-silver/60">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </div>
+              <p class="font-serif italic text-lg text-crisp/80">Gerçek Çalışma Fotoğrafı Eklenecek</p>
+              <p class="text-[11px] text-silver/60 mt-1">VESPER Arşiv • Beylikdüzü</p>
+            </div>
+            <div class="card-footer relative z-10 flex items-center justify-between text-[11px] text-silver/75 pt-3 border-t border-borderDark">
+              <span>@vesper.x666</span>
+              <a href="#fiyat-al" class="text-rose-300 hover:underline">Benzer Tasarım Sor →</a>
+            </div>
+          </article>
+
+          <!-- KART 06 -->
+          <article class="portfolio-card group relative aspect-[4/5] rounded-2xl bg-surface border border-borderDark hover:border-crimson-border/60 overflow-hidden flex flex-col justify-between p-5 transition-colors" data-category="custom" data-slot="5">
+            <img src="" alt="VESPER Custom Tattoo Çalışma 06" class="card-img hidden absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-obsidian/85 border border-borderDark text-[10px] uppercase tracking-wider text-silver">Custom</span>
+              <span class="text-[11px] font-mono text-silver/60">06</span>
+            </div>
+            <div class="card-empty relative z-10 my-auto text-center px-3">
+              <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-obsidian border border-borderDark flex items-center justify-center text-silver/60">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </div>
+              <p class="font-serif italic text-lg text-crisp/80">Gerçek Çalışma Fotoğrafı Eklenecek</p>
+              <p class="text-[11px] text-silver/60 mt-1">VESPER Arşiv • Beylikdüzü</p>
+            </div>
+            <div class="card-footer relative z-10 flex items-center justify-between text-[11px] text-silver/75 pt-3 border-t border-borderDark">
+              <span>@vesper.x666</span>
+              <a href="#fiyat-al" class="text-rose-300 hover:underline">Benzer Tasarım Sor →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. ANA DÖNÜŞÜM BÖLÜMÜ — DÖVME İÇİN FİYAT AL (WHATSAPP TEKLİF FORMU)
+    ========================================================================== -->
+    <section id="fiyat-al" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-borderDark relative">
+      <div class="max-w-4xl mx-auto">
+        
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-crimson-pill border border-crimson-border/40 text-[10px] font-semibold tracking-[0.18em] uppercase text-rose-200 mb-3">
+            WHATSAPP KİŞİYE ÖZEL TEKLİF
+          </span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-crisp">
+            Dövme İçin Fiyat Al
+          </h2>
+          <p class="text-xs sm:text-sm text-silver mt-3 leading-relaxed font-light">
+            Sabit bir fiyat listesi bulunmamaktadır. Aklınızdaki tasarımı, vücut bölgesini, yaklaşık boyutu ve varsa referans görselinizi paylaşın; sanatçı değerlendirip WhatsApp üzerinden size özel fiyat teklifi iletsin.
+          </p>
+        </div>
+
+        <form id="whatsapp-quote-form" novalidate class="p-6 sm:p-9 rounded-2xl bg-surface border border-borderDark shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] space-y-7">
+          
+          <!-- 1) Aklındaki Dövme Fikri -->
+          <div>
+            <label for="tattoo-idea" class="block text-xs font-semibold uppercase tracking-wider text-crisp mb-2.5">
+              1. Aklındaki Dövme Fikri / Açıklama <span class="text-rose-400">*</span>
+            </label>
+            <textarea
+              id="tattoo-idea"
+              rows="3"
+              placeholder="Örn: İnce çizgili karanlık botanik motif, minimal ay sembolü veya özel bir yazı..."
+              class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-borderDark text-sm text-crisp placeholder-silver/45 focus:outline-none focus:border-crimson-border transition-colors"
+            ></textarea>
+            <p id="err-idea" class="hidden text-xs text-rose-400 mt-1.5">Lütfen aklınızdaki dövme fikrini kısaca anlatın.</p>
+          </div>
+
+          <!-- 2) Vücut Bölgesi -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-crisp mb-2.5">
+              2. Vücut Bölgesi <span class="text-rose-400">*</span>
+            </label>
+            <div id="placement-pills" class="flex flex-wrap gap-2 mb-3">
+              <button type="button" data-val="Ön Kol" class="place-pill px-3.5 py-2 rounded-full bg-obsidian border border-borderDark hover:border-silver/40 text-xs text-silver transition-colors">Ön Kol</button>
+              <button type="button" data-val="Bilek" class="place-pill px-3.5 py-2 rounded-full bg-obsidian border border-borderDark hover:border-silver/40 text-xs text-silver transition-colors">Bilek</button>
+              <button type="button" data-val="Omuz" class="place-pill px-3.5 py-2 rounded-full bg-obsidian border border-borderDark hover:border-silver/40 text-xs text-silver transition-colors">Omuz</button>
+              <button type="button" data-val="Sırt" class="place-pill px-3.5 py-2 rounded-full bg-obsidian border border-borderDark hover:border-silver/40 text-xs text-silver transition-colors">Sırt</button>
+              <button type="button" data-val="Kaburga" class="place-pill px-3.5 py-2 rounded-full bg-obsidian border border-borderDark hover:border-silver/40 text-xs text-silver transition-colors">Kaburga</button>
+              <button type="button" data-val="Bacak" class="place-pill px-3.5 py-2 rounded-full bg-obsidian border border-borderDark hover:border-silver/40 text-xs text-silver transition-colors">Bacak</button>
+              <button type="button" data-val="Ense" class="place-pill px-3.5 py-2 rounded-full bg-obsidian border border-borderDark hover:border-silver/40 text-xs text-silver transition-colors">Ense</button>
+              <button type="button" data-val="Diğer" class="place-pill px-3.5 py-2 rounded-full bg-obsidian border border-borderDark hover:border-silver/40 text-xs text-silver transition-colors">Diğer</button>
+            </div>
+            <input
+              id="tattoo-placement"
+              type="text"
+              placeholder="Yukarıdan seçin veya bölgeyi yazın (Örn: Sol iç ön kol)"
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-crisp placeholder-silver/45 focus:outline-none focus:border-crimson-border transition-colors"
+            />
+            <p id="err-placement" class="hidden text-xs text-rose-400 mt-1.5">Lütfen dövmenin yapılacağı vücut bölgesini belirtin.</p>
+          </div>
+
+          <!-- 3) Yaklaşık Boyut -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-crisp mb-2.5">
+              3. Yaklaşık Boyut <span class="text-rose-400">*</span>
+            </label>
+            <div id="size-pills" class="flex flex-wrap gap-2 mb-3">
+              <button type="button" data-val="2-4 cm (Mini)" class="size-pill px-3.5 py-2 rounded-full bg-obsidian border border-borderDark hover:border-silver/40 text-xs text-silver transition-colors">2-4 cm (Mini)</button>
+              <button type="button" data-val="5-8 cm (Küçük)" class="size-pill px-3.5 py-2 rounded-full bg-obsidian border border-borderDark hover:border-silver/40 text-xs text-silver transition-colors">5-8 cm (Küçük)</button>
+              <button type="button" data-val="9-14 cm (Orta)" class="size-pill px-3.5 py-2 rounded-full bg-obsidian border border-borderDark hover:border-silver/40 text-xs text-silver transition-colors">9-14 cm (Orta)</button>
+              <button type="button" data-val="15+ cm (Büyük)" class="size-pill px-3.5 py-2 rounded-full bg-obsidian border border-borderDark hover:border-silver/40 text-xs text-silver transition-colors">15+ cm (Büyük)</button>
+            </div>
+            <input
+              id="tattoo-size"
+              type="text"
+              placeholder="Yukarıdan seçin veya yaklaşık ölçüyü yazın (Örn: Yaklaşık 7 cm)"
+              class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderDark text-sm text-crisp placeholder-silver/45 focus:outline-none focus:border-crimson-border transition-colors"
+            />
+            <p id="err-size" class="hidden text-xs text-rose-400 mt-1.5">Lütfen yaklaşık dövme boyutunu belirtin.</p>
+          </div>
+
+          <!-- 4) Referans Fotoğraf Ekleme -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-crisp mb-2.5">
+              4. Referans Fotoğraf <span class="text-silver font-normal">(Opsiyonel)</span>
+            </label>
+
+            <div class="relative rounded-xl border border-dashed border-borderDark hover:border-crimson-border bg-obsidian transition-colors p-5 text-center">
+              <input id="ref-image-input" type="file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+
+              <div id="ref-upload-empty" class="flex flex-col items-center py-1">
+                <svg class="w-6 h-6 text-rose-400 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" x2="12" y1="3" y2="15"/>
+                </svg>
+                <span class="text-xs font-medium text-crisp">Referans Görsel Seçin veya Buraya Bırakın</span>
+                <span class="text-[11px] text-silver mt-1">Seçtiğiniz görseli açılan WhatsApp sohbetine doğrudan ekleyebilirsiniz.</span>
+              </div>
+
+              <div id="ref-upload-preview" class="hidden flex-col sm:flex-row items-center justify-between gap-4 text-left">
+                <div class="flex items-center gap-3.5">
+                  <img id="ref-preview-img" src="" alt="Referans Görsel Önizleme" class="w-16 h-16 rounded-lg object-cover border border-borderDark shrink-0" />
+                  <div class="min-w-0">
+                    <p id="ref-file-name" class="text-xs font-medium text-crisp truncate max-w-[200px] sm:max-w-[320px]"></p>
+                    <p class="text-[11px] text-rose-300 mt-0.5">Hazır: WhatsApp sohbeti açıldığında ataş/galeri simgesinden bu görseli gönderin.</p>
+                  </div>
+                </div>
+                <button id="ref-clear-btn" type="button" class="relative z-10 px-3 py-1.5 rounded-lg bg-surface border border-borderDark text-[11px] text-rose-400 hover:border-rose-400/50 transition-colors">
+                  Görseli Kaldır
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canlı WhatsApp Mesaj Önizlemesi -->
+          <div class="p-4 rounded-xl bg-obsidian border border-borderDark">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-silver">WhatsApp Mesaj Önizlemesi</span>
+              <span class="text-[10px] text-rose-300">Otomatik Hazırlanır</span>
+            </div>
+            <pre id="live-message-preview" class="text-xs text-crisp/90 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+          </div>
+
+          <!-- Büyük Bordo WhatsApp Gönderim Butonu -->
+          <div class="space-y-3 pt-1">
+            <button type="submit" class="crimson-btn w-full py-4 px-6 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider text-crisp flex items-center justify-center gap-2.5">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>WhatsApp ile Sanatçıya Gönder</span>
+            </button>
+
+            <!-- Mobil Cihazlarda Fotoğraf + Metni Tek Seferde Paylaşma Butonu -->
+            <button id="native-share-btn" type="button" class="hidden w-full py-3.5 px-6 rounded-xl bg-obsidian border border-borderDark hover:border-silver/40 text-xs font-medium text-crisp items-center justify-center gap-2 transition-colors">
+              <span>Referans Fotoğraf ile Doğrudan Paylaş (Mobil)</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- =========================================================================
+             WHATSAPP NUMARASI HENÜZ AYARLANMADIYSA AÇILAN YEDEK YÖNLENDİRME KUTUSU
+        ========================================================================== -->
+        <div id="fallback-panel" class="hidden mt-6 p-6 rounded-2xl bg-surface border border-crimson-border/60 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-borderDark pb-4">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-rose-300">Mesajınız Panoya Kopyalandı</span>
+              <h3 class="font-serif text-2xl text-crisp mt-0.5">Teklif Talebini Sanatçıya İletin</h3>
+            </div>
+            <button id="copy-quote-btn" type="button" class="self-start sm:self-auto px-4 py-2 rounded-lg bg-obsidian border border-borderDark hover:border-silver/40 text-xs text-crisp transition-colors">
+              Mesajı Tekrar Kopyala
+            </button>
+          </div>
+
+          <p class="text-xs text-silver leading-relaxed">
+            Sanatçının WhatsApp numarası henüz tanımlanmadığı için mesajınız otomatik kopyalandı. Şimdi doğrudan <strong class="text-crisp font-medium">@vesper.x666</strong> Instagram hesabına yapıştırıp gönderebilir veya aşağıdaki test alanına bir numara girerek WhatsApp yönlendirmesini anında çalıştırabilirsiniz.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a id="fallback-ig-btn" href="https://www.instagram.com/vesper.x666" target="_blank" rel="noopener noreferrer" class="crimson-btn py-3.5 px-5 rounded-xl text-xs font-semibold text-center text-crisp">
+              Instagram DM (@vesper.x666) Aç ↗
+            </a>
+            <button id="fallback-copy-alt" type="button" class="py-3.5 px-5 rounded-xl bg-obsidian border border-borderDark hover:border-silver/40 text-xs font-medium text-crisp transition-colors">
+              Teklif Metnini Kopyala
+            </button>
+          </div>
+
+          <!-- Canlı WhatsApp Numarası Tanımlama & Test Alanı -->
+          <div class="pt-4 border-t border-borderDark">
+            <label for="test-wa-number" class="block text-[11px] font-medium text-silver mb-2">
+              Sanatçı Ayarı: WhatsApp Numarası Girin (Örn: 905XXXXXXXXX)
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="test-wa-number" type="tel" placeholder="905XXXXXXXXX" class="flex-1 px-4 py-2.5 rounded-xl bg-obsidian border border-borderDark text-xs text-crisp placeholder-silver/45 focus:outline-none focus:border-crimson-border" />
+              <button id="apply-test-wa-btn" type="button" class="px-5 py-2.5 rounded-xl bg-surfaceLight border border-crimson-border/60 hover:bg-crimson text-xs font-semibold text-crisp transition-colors">
+                Numarayı Uygula &amp; WhatsApp'a Git ↗
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. HİJYEN & SÜREÇ (3'lü Kompakt Kartlar)
+    ========================================================================== -->
+    <section id="hijyen-surec" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-borderDark">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-10">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-rose-300">Çalışma Disiplini</span>
+          <h2 class="text-2xl sm:text-3xl font-semibold text-crisp mt-1">Hijyen &amp; Süreç</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Adım 01 -->
+          <div class="p-6 rounded-2xl bg-surface border border-borderDark">
+            <span class="inline-block text-xs font-mono text-rose-400 mb-3">01. FİKİR &amp; REFERANS</span>
+            <h3 class="text-base font-semibold text-crisp mb-2">Tasarım Detaylarını Paylaşın</h3>
+            <p class="text-xs sm:text-[13px] text-silver leading-relaxed font-light">
+              Aklınızdaki dövme fikrini, vücut bölgesini, yaklaşık boyutunu ve varsa ilham görsellerinizi WhatsApp üzerinden iletin.
+            </p>
+          </div>
+
+          <!-- Adım 02 -->
+          <div class="p-6 rounded-2xl bg-surface border border-borderDark">
+            <span class="inline-block text-xs font-mono text-rose-400 mb-3">02. KİŞİYE ÖZEL TASARIM &amp; FİYAT</span>
+            <h3 class="text-base font-semibold text-crisp mb-2">Size Özel Değerlendirme</h3>
+            <p class="text-xs sm:text-[13px] text-silver leading-relaxed font-light">
+              Tasarımın detay yoğunluğuna ve uygulanacak bölgeye göre kişiye özel fiyat teklifi oluşturulur ve gün planlaması yapılır.
+            </p>
+          </div>
+
+          <!-- Adım 03 -->
+          <div class="p-6 rounded-2xl bg-surface border border-borderDark">
+            <span class="inline-block text-xs font-mono text-rose-400 mb-3">03. STERİL STÜDYO UYGULAMASI</span>
+            <h3 class="text-base font-semibold text-crisp mb-2">Beylikdüzü / İstanbul</h3>
+            <p class="text-xs sm:text-[13px] text-silver leading-relaxed font-light">
+              Tek kullanımlık steril ekipmanlar, sertifikalı vegan mürekkepler ve hijyenik çalışma ortamında randevu saatinde uygulama gerçekleştirilir.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       6. İLETİŞİM & FOOTER
+  ========================================================================== -->
+  <footer id="iletisim" class="bg-obsidian py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 36 36" fill="none" class="w-7 h-7 text-crisp" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M9 6C7.5 11 9.5 15.5 13 18M27 6C28.5 11 26.5 15.5 23 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M12 14L18 29L24 14L18 18.5L12 14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M18 8V14M15.5 11H20.5" stroke="#B9384F" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
         <div>
-          <h1 class="font-editorial text-6xl sm:text-7xl lg:text-[82px] font-bold tracking-[0.04em] text-boneWhite leading-none">VESPER</h1>
-          <p class="font-editorial text-xl sm:text-2xl font-semibold tracking-[0.06em] text-boneWhite/95 uppercase mt-2">DARKSIDE &amp;
+          <span class="text-lg font-semibold tracking-wider text-crisp">
+            vespe<span class="inline-block transform -scale-x-100">r</span>
+          </span>
+          <p class="text-xs text-silver">Darkside &amp; Minimal Tattoo • Beylikdüzü / İstanbul</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="https://www.instagram.com/vesper.x666" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-surface border border-borderDark hover:border-silver/40 text-xs text-crisp transition-colors">
+          Instagram: @vesper.x666 ↗
+        </a>
+        <a href="#fiyat-al" class="crimson-btn px-4 py-2 rounded-lg text-xs font-semibold text-crisp">
+          Dövme İçin Fiyat Al
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       JAVASCRIPT — YAPILANDIRMA, PORTFÖY FİLTRELEME VE WHATSAPP YÖNLENDİRME
+  ========================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * VESPER YAPILANDIRMA AYARLARI (WHATSAPP NUMARANIZI BURADAN DEĞİŞTİREBİLİRSİNİZ)
+     * =========================================================================
+     * whatsappNumber: Ülke koduyla birlikte, başında '+' olmadan yazın (Örn: "905551234567").
+     * Boş ("") bırakılırsa sahte numara gösterilmez; kopyalama ve Instagram DM yönlendirmesi çalışır.
+     */
+    const VESPER_SETTINGS = {
+      whatsappNumber: "",
+      instagramHandle: "vesper.x666",
+      location: "Beylikdüzü / İstanbul"
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      syncPhoneBadge();
+      initMobileMenu();
+      initPortfolioFilters();
+      initArtistPreviewMode();
+      initWhatsAppQuoteForm();
+    });
+
+    /**
+     * Hero Bölümündeki Telefon/WhatsApp Rozetini Ayara Göre Günceller
+     */
+    function syncPhoneBadge() {
+      const phoneTextEl = document.getElementById("hero-phone-text");
+      const clean = (VESPER_SETTINGS.whatsappNumber || "").replace(/\D/g, "");
+      if (clean.length >= 10) {
+        phoneTextEl.textContent = `+${clean}`;
+      } else {
+        phoneTextEl.textContent = "WhatsApp Teklif Hattı";
+      }
+    }
+
+    /**
+     * Mobil Navigasyon Menüsü
+     */
+    function initMobileMenu() {
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      const links = document.querySelectorAll(".mobile-nav-link");
+
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+      });
+
+      links.forEach((link) => {
+        link.addEventListener("click", () => {
+          menu.classList.add("hidden");
+        });
+      });
+    }
+
+    /**
+     * Bildirim Toast Mesajı (alert() kullanılmaz)
+     */
+    function showToast(message, isError = false) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl bg-surface border ${
+        isError ? "border-rose-500/70" : "border-crimson-border"
+      } text-xs text-crisp shadow-2xl transition-all duration-300 opacity-0 translate-y-2`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("opacity-0", "translate-y-2");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    /**
+     * Güvenli Pano Kopyalama
+     */
+    function copyTextSafe(text) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast("Teklif mesajı panoya kopyalandı.");
+      } catch (err) {
+        showToast("Kopyalama başarısız oldu, metni seçerek kopyalayabilirsiniz.", true);
+      }
+      document.body.removeChild(temp);
+    }
+
+    /**
+     * Portföy Kategori Filtreleme (Tümü, Darkside, Minimal, Fine-Line, Custom)
+     */
+    function initPortfolioFilters() {
+      const pills = document.querySelectorAll(".filter-pill");
+      const cards = document.querySelectorAll(".portfolio-card");
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const filter = pill.getAttribute("data-filter");
+
+          pills.forEach((p) => {
+            p.classList.remove("bg-surfaceLight", "border-silver/40", "text-crisp");
+            p.classList.add("bg-surface", "border-borderDark", "text-silver");
+          });
+          pill.classList.remove("bg-surface", "border-borderDark", "text-silver");
+          pill.classList.add("bg-surfaceLight", "border-silver/40", "text-crisp");
+
+          cards.forEach((card) => {
+            const cat = card.getAttribute("data-category");
+            if (filter === "all" || cat === filter) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+    }
+
+    /**
+     * Sanatçı Fotoğraf Test Modu (Hero Vitrin + 6 Portföy Kartı)
+     */
+    function initArtistPreviewMode() {
+      const toggleBtn = document.getElementById("toggle-artist-mode");
+      const panel = document.getElementById("artist-mode-panel");
+      const slotSelect = document.getElementById("artist-slot-select");
+      const fileInput = document.getElementById("artist-file-input");
+      const resetBtn = document.getElementById("artist-reset-btn");
+
+      const heroImg = document.getElementById("hero-real-img");
+      const heroEmptyFrame = document.getElementById("hero-empty-frame");
+      const heroEmptyCaption = document.getElementById("hero-empty-caption");
+
+      toggleBtn.addEventListener("click", () => {
+        panel.classList.toggle("hidden");
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          showToast("Lütfen geçerli bir görsel dosyası seçin.", true);
+          return;
+        }
+
+        const target = slotSelect.value;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          if (target === "hero") {
+            heroImg.src = ev.target.result;
+            heroImg.classList.remove("hidden");
+            heroEmptyFrame.classList.add("hidden");
+            heroEmptyCaption.classList.add("hidden");
+            showToast("Hero vitrin fotoğrafı güncellendi.");
+          } else {
+            const card = document.querySelector(`.portfolio-card[data-slot="${target}"]`);
+            if (!card) return;
+            const img = card.querySelector(".card-img");
+            const empty = card.querySelector(".card-empty");
+            const footer = card.querySelector(".card-footer");
+
+            img.src = ev.target.result;
+            img.classList.remove("hidden");
+            empty.classList.add("hidden");
+            footer.classList.add("bg-obsidian/85", "px-3", "py-2", "rounded-lg");
+            showToast(`Çalışma 0${Number(target) + 1} önizlemesi güncellendi.`);
+          }
+        };
+        reader.readAsDataURL(file);
+        fileInput.value = "";
+      });
+
+      resetBtn.addEventListener("click", () => {
+        heroImg.src = "";
+        heroImg.classList.add("hidden");
+        heroEmptyFrame.classList.remove("hidden");
+        heroEmptyCaption.classList.remove("hidden");
+
+        document.querySelectorAll(".portfolio-card").forEach((card) => {
+          const img = card.querySelector(".card-img");
+          const empty = card.querySelector(".card-empty");
+          const footer = card.querySelector(".card-footer");
+          img.src = "";
+          img.classList.add("hidden");
+          empty.classList.remove("hidden");
+          footer.classList.remove("bg-obsidian/85", "px-3", "py-2", "rounded-lg");
+        });
+        showToast("Tüm vitrin ve portföy çerçeveleri sıfırlandı.");
+      });
+    }
+
+    /**
+     * WhatsApp Fiyat Teklifi Formu & Yönlendirme Motoru
+     */
+    function initWhatsAppQuoteForm() {
+      const form = document.getElementById("whatsapp-quote-form");
+      const ideaInput = document.getElementById("tattoo-idea");
+      const placementInput = document.getElementById("tattoo-placement");
+      const sizeInput = document.getElementById("tattoo-size");
+      const refInput = document.getElementById("ref-image-input");
+
+      const placePills = document.querySelectorAll(".place-pill");
+      const sizePills = document.querySelectorAll(".size-pill");
+
+      const uploadEmpty = document.getElementById("ref-upload-empty");
+      const uploadPreview = document.getElementById("ref-upload-preview");
+      const previewImg = document.getElementById("ref-preview-img");
+      const fileNameEl = document.getElementById("ref-file-name");
+      const clearRefBtn = document.getElementById("ref-clear-btn");
+
+      const livePreviewEl = document.getElementById("live-message-preview");
+      const nativeShareBtn = document.getElementById("native-share-btn");
+
+      const fallbackPanel = document.getElementById("fallback-panel");
+      const copyQuoteBtn = document.getElementById("copy-quote-btn");
+      const fallbackCopyAlt = document.getElementById("fallback-copy-alt");
+      const fallbackIgBtn = document.getElementById("fallback-ig-btn");
+      const testWaInput = document.getElementById("test-wa-number");
+      const applyTestWaBtn = document.getElementById("apply-test-wa-btn");
+
+      let selectedFile = null;
+
+      // Vücut bölgesi hızlı seçim
+      placePills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          placePills.forEach((p) => p.classList.remove("bg-crimson", "border-crimson-border", "text-crisp"));
+          pill.classList.add("bg-crimson", "border-crimson-border", "text-crisp");
+          const val = pill.getAttribute("data-val");
+          placementInput.value = val === "Diğer" ? "" : val;
+          if (val === "Diğer") placementInput.focus();
+          updateLivePreview();
+        });
+      });
+
+      // Boyut hızlı seçim
+      sizePills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          sizePills.forEach((p) => p.classList.remove("bg-crimson", "border-crimson-border", "text-crisp"));
+          pill.classList.add("bg-crimson", "border-crimson-border", "text-crisp");
+          sizeInput.value = pill.getAttribute("data-val");
+          updateLivePreview();
+        });
+      });
+
+      // Referans fotoğraf yükleme
+      refInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          showToast("Lütfen geçerli bir görsel dosyası seçin.", true);
+          refInput.value = "";
+          return;
+        }
+
+        selectedFile = file;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          previewImg.src = ev.target.result;
+          fileNameEl.textContent = file.name;
+          uploadEmpty.classList.add("hidden");
+          uploadPreview.classList.remove("hidden");
+          uploadPreview.classList.add("flex");
+
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            nativeShareBtn.classList.remove("hidden");
+            nativeShareBtn.classList.add("flex");
+          }
+          updateLivePreview();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Referans fotoğraf kaldırma
+      clearRefBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        selectedFile = null;
+        refInput.value = "";
+        previewImg.src = "";
+        uploadEmpty.classList.remove("hidden");
+        uploadPreview.classList.add("hidden");
+        uploadPreview.classList.remove("flex");
+        nativeShareBtn.classList.add("hidden");
+        nativeShareBtn.classList.remove("flex");
+        updateLivePreview();
+      });
+
+      function buildMessage() {
+        const idea = ideaInput.value.trim() || "[Dövme fikri belirtilecek]";
+        const placement = placementInput.value.trim() || "[Vücut bölgesi belirtilecek]";
+        const size = sizeInput.value.trim() || "[Yaklaşık boyut belirtilecek]";
+
+        const lines = [
+          `Merhaba VESPER, dövme için fiyat teklifi almak istiyorum.`,
+          ``,
+          `• Dövme Fikri: ${idea}`,
+          `• Vücut Bölgesi: ${placement}`,
+          `• Yaklaşık Boyut: ${size}`
+        ];
+
+        if (selectedFile) {
+          lines.push(`• Referans Fotoğraf: Hazır (${selectedFile.name}) — sohbete ekliyorum.`);
+        }
+
+        return lines.join("\n");
+      }
+
+      function updateLivePreview() {
+        livePreviewEl.textContent = buildMessage();
+      }
+
+      ideaInput.addEventListener("input", updateLivePreview);
+      placementInput.addEventListener("input", updateLivePreview);
+      sizeInput.addEventListener("input", updateLivePreview);
+      updateLivePreview();
+
+      function validateForm() {
+        const idea = ideaInput.value.trim();
+        const placement = placementInput.value.trim();
+        const size = sizeInput.value.trim();
+        let valid = true;
+
+        document.getElementById("err-idea").classList.toggle("hidden", idea.length >= 3);
+        if (idea.length < 3) valid = false;
+
+        document.getElementById("err-placement").classList.toggle("hidden", placement.length >= 2);
+        if (placement.length < 2) valid = false;
+
+        document.getElementById("err-size").classList.toggle("hidden", size.length >= 2);
+        if (size.length < 2) valid = false;
+
+        return valid;
+      }
+
+      function openWhatsApp(rawNumber, message) {
+        const clean = rawNumber.replace(/\D/g, "");
+        if (!clean) return false;
+        const url = `https://wa.me/${clean}?text=${encodeURIComponent(message)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+        return true;
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!validateForm()) {
+          showToast("Lütfen dövme fikri, bölge ve boyut alanlarını doldurun.", true);
+          return;
+        }
+
+        const msg = buildMessage();
+        const configuredPhone = (VESPER_SETTINGS.whatsappNumber || "").replace(/\D/g, "");
+
+        if (configuredPhone.length >= 10) {
+          if (selectedFile) {
+            showToast("WhatsApp açılıyor; seçtiğiniz referans fotoğrafı sohbetten ekleyebilirsiniz.");
+          }
+          openWhatsApp(configuredPhone, msg);
+        } else {
+          copyTextSafe(msg);
+          fallbackPanel.classList.remove("hidden");
+          fallbackPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      nativeShareBtn.addEventListener("click", async () => {
+        if (!validateForm()) {
+          showToast("Lütfen önce dövme detaylarını doldurun.", true);
+          return;
+        }
+        const msg = buildMessage();
+        if (selectedFile && navigator.canShare && navigator.canShare({ files: [selectedFile] })) {
+          try {
+            await navigator.share({
+              title: "VESPER Dövme Fiyat Talebi",
+              text: msg,
+              files: [selectedFile]
+            });
+          } catch (err) {}
+        }
+      });
+
+      copyQuoteBtn.addEventListener("click", () => copyTextSafe(buildMessage()));
+      fallbackCopyAlt.addEventListener("click", () => copyTextSafe(buildMessage()));
+      fallbackIgBtn.addEventListener("click", () => copyTextSafe(buildMessage()));
+
+      applyTestWaBtn.addEventListener("click", () => {
+        const testPhone = testWaInput.value.replace(/\D/g, "");
+        if (testPhone.length < 10) {
+          showToast("Lütfen ülke koduyla geçerli bir numara girin (Örn: 905551234567).", true);
+          return;
+        }
+        VESPER_SETTINGS.whatsappNumber = testPhone;
+        syncPhoneBadge();
+        openWhatsApp(testPhone, buildMessage());
+      });
+    }
+  </script>
+</body>
+</html>
