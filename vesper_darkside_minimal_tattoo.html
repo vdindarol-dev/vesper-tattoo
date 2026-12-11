@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VESPER — Darkside &amp; Minimal Tattoo | Beylikdüzü / İstanbul</title>
+  <meta name="description" content="Kişiye özel dark-art, fine-line ve minimal dövme tasarımları. Beylikdüzü, İstanbul. WhatsApp ve DM üzerinden hızlı fiyat & randevu (@vesper.x666)." />
+  <meta name="keywords" content="Beylikdüzü dövme, Beylikdüzü minimal tattoo, Beylikdüzü darkside dövme, İstanbul fine-line tattoo, VESPER tattoo, vesper.x666" />
+
+  <!-- Google Fonts: Bodoni Moda (High-Contrast Editorial Serif) & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            matteBlack: '#09090B',
+            cardDark: '#111114',
+            cardHover: '#16161B',
+            borderThin: '#222226',
+            boneWhite: '#F4F4F5',
+            ashGray: '#9CA3AF',
+            deepViolet: '#3B185F',
+            deepCrimson: '#5C162E',
+            crimsonAccent: '#8B1E3F',
+          },
+          fontFamily: {
+            editorial: ['"Bodoni Moda"', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle dark ink grain overlay */
+    .ink-noise::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Hero Dual Corner Radial Glows matching reference image */
+    .hero-atmosphere {
+      background-color: #09090B;
+      background-image:
+        radial-gradient(circle at 8% 88%, rgba(59, 24, 95, 0.28) 0%, rgba(9, 9, 11, 0) 48%),
+        radial-gradient(circle at 92% 14%, rgba(92, 22, 46, 0.30) 0%, rgba(9, 9, 11, 0) 50%);
+    }
+
+    /* Crimson Glow Button */
+    .btn-crimson {
+      background: linear-gradient(135deg, rgba(92, 22, 46, 0.42) 0%, rgba(17, 17, 20, 0.95) 100%);
+      border: 1px solid rgba(157, 34, 71, 0.65);
+      box-shadow: 0 0 22px rgba(92, 22, 46, 0.25);
+    }
+    .btn-crimson:hover {
+      background: linear-gradient(135deg, rgba(122, 28, 60, 0.6) 0%, rgba(24, 24, 29, 0.98) 100%);
+      border-color: rgba(190, 49, 92, 0.85);
+      box-shadow: 0 0 28px rgba(139, 30, 63, 0.38);
+    }
+
+    /* Flash Card Hover SVG Animation */
+    .flash-card:hover .flash-art {
+      transform: scale(1.045);
+      filter: drop-shadow(0 0 14px rgba(139, 30, 63, 0.35));
+    }
+    .flash-art {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    /* Accordion Transition */
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .faq-item.open .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #222226;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5C162E;
+    }
+  </style>
+</head>
+<body class="ink-noise antialiased selection:bg-deepCrimson selection:text-white">
+
+  <!-- Toast Notification (No alert() used) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 w-[92%] max-w-md">
+    <div class="bg-[#141418]/95 backdrop-blur-md border border-crimsonAccent/70 text-boneWhite px-4 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
+      <span class="w-7 h-7 rounded-full bg-deepCrimson/40 border border-crimsonAccent flex items-center justify-center text-rose-300 flex-shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+      </span>
+      <p id="toast-text" class="text-xs sm:text-sm font-normal text-boneWhite leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- 1. TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-md border-b border-borderThin">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+      <!-- Left: Custom Horned Skull Emblem + Stylized 'vesper' Logo -->
+      <a href="#" class="flex items-center gap-3 group flex-shrink-0">
+        <!-- Geometric Horned Skull Vector Emblem -->
+        <div class="w-10 h-10 rounded-xl bg-cardDark border border-borderThin group-hover:border-crimsonAccent/60 flex items-center justify-center transition-colors">
+          <svg class="w-6 h-6 text-boneWhite" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Sharp Horns -->
+            <path d="M10 14C6 10 5 5 8 3C8 7 10 10 13 12" />
+            <path d="M26 14C30 10 31 5 28 3C28 7 26 10 23 12" />
+            <!-- Geometric Skull Cranium -->
+            <polygon points="18,9 25,14 23,22 20,25 20,29 16,29 16,25 13,22 11,14" />
+            <!-- Eye Sockets -->
+            <polygon points="14,17 17,18 15,20" fill="currentColor" />
+            <polygon points="22,17 19,18 21,20" fill="currentColor" />
+            <!-- Nasal & Jaw Lines -->
+            <line x1="18" y1="20" x2="18" y2="23" />
+            <line x1="17" y1="26" x2="17" y2="29" stroke-width="1" />
+            <line x1="19" y1="26" x2="19" y2="29" stroke-width="1" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xl sm:text-2xl font-light tracking-[0.14em] text-boneWhite leading-none lowercase" style="font-family: 'Inter', sans-serif;">
+            v<span class="font-normal">e</span>sp<span class="font-normal">e</span>r
+          </span>
+          <span class="text-[9px] sm:text-[10px] tracking-[0.18em] text-ashGray uppercase mt-1">
+            VESPER • DARKSIDE &amp; MINIMAL TATTOO
+          </span>
+        </div>
+      </a>
+
+      <!-- Center: Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-medium text-ashGray tracking-wide">
+        <a href="#portfolyo" class="hover:text-boneWhite transition-colors">Portfolyo</a>
+        <a href="#portfolyo" class="hover:text-boneWhite transition-colors">Flash Tasarımlar</a>
+        <a href="#fiyat-hesaplama" class="hover:text-boneWhite transition-colors">Fiyat Hesaplama</a>
+        <a href="#hijyen" class="hover:text-boneWhite transition-colors">Hijyen &amp; Süreç</a>
+        <a href="#iletisim" class="hover:text-boneWhite transition-colors">İletişim</a>
+      </nav>
+
+      <!-- Right: Instagram Badge & WhatsApp Appointment CTA -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="https://instagram.com/vesper.x666" target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-cardDark border border-borderThin hover:border-zinc-600 transition-all group">
+          <svg class="w-4 h-4 text-ashGray group-hover:text-boneWhite transition-colors" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <div class="flex flex-col text-left leading-tight">
+            <span class="text-[9px] text-ashGray">Instagram</span>
+            <span class="text-[11px] font-medium text-boneWhite">@vesper.x666</span>
+          </div>
+        </a>
+
+        <a href="https://wa.me/905468688788?text=Merhaba%20VESPER%20(%40vesper.x666)%2C%20Beylikd%C3%BCz%C3%BC%20st%C3%BCdyonuz%20i%C3%A7in%20d%C3%B6vme%20randevusu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn-crimson px-4 py-2.5 rounded-xl text-xs font-medium text-boneWhite transition-all flex items-center gap-2 whitespace-nowrap">
+          <span>Randevu Al &amp; WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION (2-COLUMN ASYMMETRIC LAYOUT) -->
+  <section class="hero-atmosphere border-b border-borderThin py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+      <!-- Left Column (Typography, CTAs & 3 Pill Badges) -->
+      <div class="lg:col-span-6 space-y-6">
+        <div>
+          <h1 class="font-editorial text-6xl sm:text-7xl lg:text-[84px] font-bold tracking-[0.04em] text-boneWhite leading-[0.95]">
+            VESPER
+          </h1>
+          <p class="font-editorial text-xl sm:text-2xl lg:text-[27px] font-semibold tracking-[0.06em] text-boneWhite/95 uppercase mt-2.5">
+            DARKSIDE &amp; MINIMAL TATTOO
+          </p>
+        </div>
+
+        <p class="text-sm sm:text-base text-ashGray leading-relaxed max-w-md font-light">
+          Kişiye özel dark-art, fine-line ve minimal dövme tasarımları.<br />
+          Beylikdüzü, İstanbul.
+        </p>
+
+        <!-- Dual Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3.5 pt-1">
+          <a href="#fiyat-hesaplama" class="btn-crimson px-5 py-3 rounded-xl text-xs sm:text-sm font-medium text-boneWhite transition-all inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-rose-300" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+            </svg>
+            <span>Hızlı Fiyat &amp; Randevu Al</span>
+          </a>
+
+          <a href="#portfolyo" class="px-5 py-3 rounded-xl bg-cardDark hover:bg-cardHover border border-borderThin hover:border-zinc-600 text-xs sm:text-sm font-medium text-boneWhite transition-all">
+            Tasarımları İncele
+          </a>
+        </div>
+
+        <!-- 3 Compact Dark Pill Badges -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cardDark/90 border border-borderThin text-[11px] text-ashGray">
+            <svg class="w-3.5 h-3.5 text-rose-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            <span>Beylikdüzü / İstanbul</span>
+          </span>
+
+          <a href="tel:+905468688788" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cardDark/90 border border-borderThin hover:border-zinc-600 text-[11px] text-ashGray hover:text-boneWhite transition-colors">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <span>0546 868 87 88</span>
+          </a>
+
+          <a href="https://instagram.com/vesper.x666" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cardDark/90 border border-borderThin hover:border-zinc-600 text-[11px] text-ashGray hover:text-boneWhite transition-colors">
+            <svg class="w-3.5 h-3.5 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+            <span>İletişim: DM &amp; WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Rich Dark-Art Tattoo Studio Showcase Illustration -->
+      <div class="lg:col-span-6">
+        <div class="relative rounded-2xl overflow-hidden border border-borderThin bg-[#0D0D10] shadow-2xl shadow-black/80 group">
+          <!-- High-Contrast Studio Showcase SVG Scene (Sketch Paper Backdrop + Black Nitrile Gloves + Cyber-Sigilism & Crescent Forearm Tattoo) -->
+          <svg class="w-full h-auto block" viewBox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Dark Sketch Backdrop Gradient -->
+              <radialGradient id="studioVignette" cx="50%" cy="50%" r="70%">
+                <stop offset="0%" stop-color="#1A1A20" />
+                <stop offset="65%" stop-color="#0E0E12" />
+                <stop offset="100%" stop-color="#070709" />
+              </radialGradient>
+
+              <!-- Realistic Forearm Skin Shading -->
+              <linearGradient id="forearmSkin" x1="210" y1="380" x2="430" y2="50" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6E5244" />
+                <stop offset="35%" stop-color="#9A7765" />
+                <stop offset="60%" stop-color="#B08B78" />
+                <stop offset="100%" stop-color="#785A4B" />
+              </linearGradient>
+
+              <!-- Forearm Shadow Depth -->
+              <linearGradient id="forearmEdgeShadow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#000000" stop-opacity="0.55" />
+                <stop offset="50%" stop-color="#000000" stop-opacity="0" />
+                <stop offset="100%" stop-color="#000000" stop-opacity="0.65" />
+              </linearGradient>
+
+              <!-- Black Nitrile Glove Gradient -->
+              <linearGradient id="nitrileGlove" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#27272C" />
+                <stop offset="45%" stop-color="#141418" />
+                <stop offset="100%" stop-color="#09090B" />
+              </linearGradient>
+
+              <!-- Tattoo Machine Metallic Gradient -->
+              <linearGradient id="machineMetal" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3F3F46" />
+                <stop offset="50%" stop-color="#18181B" />
+                <stop offset="100%" stop-color="#52525B" />
+              </linearGradient>
+
+              <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+
+            <!-- Studio Desk / Dark Sketch Backdrop -->
+            <rect width="640" height="420" fill="url(#studioVignette)" />
+
+            <!-- Subtle Sketch Grid & Flash Paper Frames -->
+            <g stroke="#27272E" stroke-width="0.8" opacity="0.55">
+              <line x1="0" y1="84" x2="640" y2="84" stroke-dasharray="3 6" />
+              <line x1="0" y1="336" x2="640" y2="336" stroke-dasharray="3 6" />
+              <line x1="165" y1="0" x2="165" y2="420" stroke-dasharray="3 6" />
+              <line x1="475" y1="0" x2="475" y2="420" stroke-dasharray="3 6" />
+            </g>
+
+            <!-- BACKDROP FLASH ART 1: Top Left Anatomical Skull Sketch -->
+            <g transform="translate(36, 30)" stroke="#D4D4D8" stroke-linecap="round" stroke-linejoin="round" opacity="0.34">
+              <path d="M52 14C28 14 14 32 14 54C14 68 20 78 26 84V104H78V84C84 78 90 68 90 54C90 32 76 14 52 14Z" stroke-width="1.4" fill="#121216" />
+              <!-- Cranium Hatching -->
+              <path d="M30 24C42 18 62 18 74 24" stroke-width="0.8" />
+              <path d="M24 34L32 38M80 34L72 38" stroke-width="0.8" />
+              <!-- Eye Sockets -->
+              <ellipse cx="37" cy="58" rx="10" ry="11" fill="#09090B" stroke-width="1.3" />
+              <ellipse cx="67" cy="58" rx="10" ry="11" fill="#09090B" stroke-width="1.3" />
+              <!-- Nasal Cavity -->
+              <path d="M52 67L47 78H57L52 67Z" fill="#09090B" stroke-width="1.2" />
+              <!-- Cheekbones & Teeth -->
+              <path d="M22 68C28 72 32 78 32 86M82 68C76 72 72 78 72 86" stroke-width="1" />
+              <line x1="34" y1="92" x2="70" y2="92" stroke-width="1" />
+              <line x1="40" y1="86" x2="40" y2="104" stroke-width="1" />
+              <line x1="48" y1="86" x2="48" y2="104" stroke-width="1" />
+              <line x1="56" y1="86" x2="56" y2="104" stroke-width="1" />
+              <line x1="64" y1="86" x2="64" y2="104" stroke-width="1" />
+            </g>
+
+            <!-- BACKDROP FLASH ART 2: Top Right Death's-Head Hawkmoth & Moon -->
+            <g transform="translate(486, 26)" stroke="#D4D4D8" stroke-linecap="round" stroke-linejoin="round" opacity="0.32">
+              <!-- Crescent Above Moth -->
+              <path d="M64 8C54 10 48 18 48 26C48 34 54 42 64 44C57 40 53 33 53 26C53 19 57 12 64 8Z" stroke-width="1.2" />
+              <!-- Upper Wings -->
+              <path d="M56 58C34 40 10 44 6 58C16 64 26 70 46 72" stroke-width="1.3" />
+              <path d="M68 58C90 40 114 44 118 58C108 64 98 70 78 72" stroke-width="1.3" />
+              <!-- Lower Wings -->
+              <path d="M54 74C34 76 20 88 24 98C36 98 48 90 56 82" stroke-width="1.2" />
+              <path d="M70 74C90 76 104 88 100 98C88 98 76 90 68 82" stroke-width="1.2" />
+              <!-- Thorax & Skull Mark -->
+              <ellipse cx="62" cy="72" rx="6" ry="18" fill="#121216" stroke-width="1.2" />
+              <circle cx="62" cy="65" r="2.2" fill="#D4D4D8" />
+              <!-- Antennae -->
+              <path d="M59 54C55 46 50 44 46 44M65 54C69 46 74 44 78 44" stroke-width="1" />
+            </g>
+
+            <!-- BACKDROP FLASH ART 3: Mid-Right Serpent & Moon Phases -->
+            <g transform="translate(474, 155)" stroke="#D4D4D8" stroke-linecap="round" stroke-linejoin="round" opacity="0.30">
+              <!-- Coiled Minimal Serpent -->
+              <path d="M36 16C56 26 58 48 34 62C10 76 12 98 38 112C58 122 54 142 30 156" stroke-width="1.6" />
+              <path d="M36 16C31 8 22 9 20 16C24 20 31 20 36 16Z" fill="#121216" stroke-width="1.2" />
+              <path d="M19 15L12 12M19 17L12 20" stroke-width="0.9" />
+              <!-- Moon Phases Vertical -->
+              <circle cx="98" cy="34" r="9" stroke-width="1.1" />
+              <path d="M98 25A9 9 0 0 1 98 43A6 9 0 0 0 98 25Z" fill="#D4D4D8" />
+              <circle cx="98" cy="68" r="9" stroke-width="1.1" />
+              <circle cx="98" cy="102" r="9" stroke-width="1.1" />
+              <path d="M98 93A9 9 0 0 0 98 111A6 9 0 0 1 98 93Z" fill="#D4D4D8" />
+            </g>
+
+            <!-- BACKDROP FLASH ART 4: Bottom Right Fine-Line Dark Botanical Flower -->
+            <g transform="translate(455, 295)" stroke="#D4D4D8" stroke-linecap="round" stroke-linejoin="round" opacity="0.28">
+              <circle cx="72" cy="54" r="10" stroke-width="1.1" />
+              <path d="M72 44C64 24 80 24 72 44Z" stroke-width="1.1" />
+              <path d="M81 49C100 38 104 54 81 55Z" stroke-width="1.1" />
+              <path d="M78 62C94 78 78 88 72 64Z" stroke-width="1.1" />
+              <path d="M64 60C46 74 42 58 62 54Z" stroke-width="1.1" />
+              <path d="M65 47C48 32 62 22 70 44Z" stroke-width="1.1" />
+              <path d="M72 64C70 86 64 102 56 116" stroke-width="1.1" />
+            </g>
+
+            <!-- Sparkle & Star Accents Around Backdrop -->
+            <g fill="#E4E4E7" opacity="0.35">
+              <path d="M168 62L170 68L176 70L170 72L168 78L166 72L160 70L166 68Z" />
+              <path d="M446 92L448 97L453 99L448 101L446 106L444 101L439 99L444 97Z" />
+              <circle cx="132" cy="168" r="1.5" />
+              <circle cx="468" cy="272" r="1.5" />
+            </g>
+
+            <!-- Padded Black Leather Tattoo Armrest Cushion -->
+            <rect x="235" y="135" width="235" height="175" rx="28" transform="rotate(-18 235 135)" fill="#121216" stroke="#26262C" stroke-width="1.5" />
+            <rect x="245" y="145" width="215" height="155" rx="22" transform="rotate(-18 245 145)" stroke="#1D1D22" stroke-width="1" />
+
+            <!-- FOREGROUND: CLIENT FOREARM (Diagonal Composition) -->
+            <g>
+              <!-- Forearm Base Shape -->
+              <path d="M174 420C202 352 246 274 294 206C334 148 378 86 416 24L492 64C456 132 418 198 378 262C336 328 298 378 272 420H174Z" fill="url(#forearmSkin)" />
+              <!-- Subtle Muscle & Lighting Contour -->
+              <path d="M174 420C202 352 246 274 294 206C334 148 378 86 416 24L492 64C456 132 418 198 378 262C336 328 298 378 272 420H174Z" fill="url(#forearmEdgeShadow)" />
+
+              <!-- FRESH DARK-ART / CYBER-SIGILISM & CRESCENT MOON TATTOO ON FOREARM -->
+              <g transform="translate(336, 212) rotate(-32)" stroke="#09090B" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Top Crescent Moon & Star -->
+                <path d="M0 -88C-14 -84 -22 -70 -20 -56C-18 -42 -6 -32 8 -32C-3 -36 -10 -46 -10 -58C-10 -70 -4 -81 0 -88Z" fill="#09090B" stroke-width="1.4" />
+                <path d="M6 -66L8 -61L13 -59L8 -57L6 -52L4 -57L-1 -59L4 -61Z" fill="#09090B" stroke="none" />
+
+                <!-- Central Vertical Sigil Spine -->
+                <line x1="0" y1="-98" x2="0" y2="108" stroke-width="2.1" />
+                <polygon points="0,-106 4,-96 0,-90 -4,-96" fill="#09090B" />
+                <polygon points="0,116 4,104 0,98 -4,104" fill="#09090B" />
+
+                <!-- Intricate Cyber-Sigilism / Dark-Art Organic Blades -->
+                <path d="M0 -34C-24 -52 -46 -44 -54 -22C-38 -32 -20 -26 -4 -12" stroke-width="2.2" />
+                <path d="M0 -34C24 -52 46 -44 54 -22C38 -32 20 -26 4 -12" stroke-width="2.2" />
+
+                <!-- Central Gothic Moth / Sigil Core -->
+                <path d="M0 -18C-18 -26 -38 -14 -42 6C-26 -2 -12 2 0 12C12 2 26 -2 42 6C38 -14 18 -26 0 -18Z" stroke-width="2" />
+                <path d="M0 10C-22 14 -36 32 -32 52C-20 38 -10 34 0 38C10 34 20 38 32 52C36 32 22 14 0 10Z" stroke-width="1.8" />
+
+                <!-- Sharp Thorn & Filigree Extensions -->
+                <path d="M-8 36C-22 54 -24 76 -12 94C-14 76 -10 60 -2 48" stroke-width="1.7" />
+                <path d="M8 36C22 54 24 76 12 94C14 76 10 60 2 48" stroke-width="1.7" />
+                <path d="M-16 -4L-32 18M16 -4L32 18" stroke-width="1.2" />
+                <circle cx="0" cy="4" r="3.5" fill="#09090B" />
+              </g>
+            </g>
+
+            <!-- LEFT HAND (Black Nitrile Glove Holding Rotary Pen Tattoo Machine) -->
+            <g>
+              <!-- Wrist & Cuff -->
+              <path d="M84 42L168 112L134 166L44 102Z" fill="url(#nitrileGlove)" stroke="#27272E" stroke-width="1.2" />
+              <!-- Gloved Hand Palm & Fingers Wrapping Machine -->
+              <path d="M148 96C174 88 206 96 226 116C240 130 242 152 226 168C210 184 182 186 158 174L126 154Z" fill="url(#nitrileGlove)" stroke="#2E2E36" stroke-width="1.2" />
+              <!-- Finger Highlights (Nitrile Sheen) -->
+              <path d="M174 108C194 110 212 118 222 132" stroke="#52525B" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
+              <path d="M166 124C188 128 206 136 216 150" stroke="#52525B" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
+              <path d="M156 140C176 146 192 154 202 166" stroke="#52525B" stroke-width="1.1" stroke-linecap="round" opacity="0.5" />
+
+              <!-- Rotary Tattoo Pen Machine -->
+              <g transform="translate(152, 66) rotate(36)">
+                <!-- RCA Cord -->
+                <path d="M-40 16C-64 14 -82 4 -98 -12" stroke="#18181B" stroke-width="5" stroke-linecap="round" />
+                <!-- Machine Body -->
+                <rect x="0" y="0" width="96" height="32" rx="8" fill="url(#machineMetal)" stroke="#3F3F46" stroke-width="1.2" />
+                <!-- Grip Knurling Rings -->
+                <line x1="62" y1="2" x2="62" y2="30" stroke="#71717A" stroke-width="1.2" />
+                <line x1="68" y1="2" x2="68" y2="30" stroke="#71717A" stroke-width="1.2" />
+                <line x1="74" y1="2" x2="74" y2="30" stroke="#71717A" stroke-width="1.2" />
+                <!-- Cartridge Tip & Needle -->
+                <path d="M96 6L122 13V19L96 26V6Z" fill="#27272A" stroke="#52525B" stroke-width="1" />
+                <line x1="122" y1="16" x2="136" y2="16" stroke="#E4E4E7" stroke-width="1.3" />
+              </g>
+
+              <!-- Precision Needle Contact Spark / Crimson Accent -->
+              <circle cx="272" cy="186" r="3" fill="#BE123C" filter="url(#softGlow)" />
+            </g>
+
+            <!-- RIGHT HAND (Black Nitrile Glove Stretching Skin) -->
+            <g>
+              <path d="M475 335L394 252C382 240 364 238 352 248C342 256 344 272 356 284L382 308C364 304 348 310 344 322C340 334 352 346 372 354L435 392Z" fill="url(#nitrileGlove)" stroke="#2E2E36" stroke-width="1.2" />
+              <!-- Glove Crease Highlights -->
+              <path d="M362 256C374 266 388 280 402 294" stroke="#52525B" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
+              <path d="M356 322C372 330 390 340 408 352" stroke="#52525B" stroke-width="1.1" stroke-linecap="round" opacity="0.45" />
+            </g>
+
+            <!-- Subtle Inner Frame Vignette -->
+            <rect x="0.5" y="0.5" width="639" height="419" rx="15.5" stroke="#27272E" />
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. FLASH & PORTFOLYO SECTION -->
+  <section id="portfolyo" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-borderThin">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Header + Filter Tabs (Matching Reference Layout) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-10">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-boneWhite">
+            Flash &amp; Portfolyo
+          </h2>
+          <p class="text-xs sm:text-sm text-ashGray mt-1">
+            Stüdyomuzda uygulanmaya hazır özgün dark-art ve minimal çizimler. Seçtiğin tasarımı doğrudan fiyat hesaplayıcıya aktarabilirsin.
+          </p>
+        </div>
+
+        <!-- Filter Pills -->
+        <div id="filter-tabs" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-filter="all" class="filter-tab active px-4 py-2 rounded-xl text-xs font-medium bg-cardHover text-boneWhite border border-crimsonAccent/70 transition-all">
+            Tümü
+          </button>
+          <button type="button" data-filter="darkside" class="filter-tab px-4 py-2 rounded-xl text-xs font-medium bg-cardDark text-ashGray border border-borderThin hover:text-boneWhite transition-all">
+            Darkside
+          </button>
+          <button type="button" data-filter="minimal" class="filter-tab px-4 py-2 rounded-xl text-xs font-medium bg-cardDark text-ashGray border border-borderThin hover:text-boneWhite transition-all">
+            Minimal
+          </button>
+          <button type="button" data-filter="fineline" class="filter-tab px-4 py-2 rounded-xl text-xs font-medium bg-cardDark text-ashGray border border-borderThin hover:text-boneWhite transition-all">
+            Fine-Line
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Bespoke Dark-Art & Minimal Flash Design Cards -->
+      <div id="flash-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1: Nocturnal Moth -->
+        <article data-tags="darkside fineline" class="flash-card bg-cardDark border border-borderThin hover:border-crimsonAccent/55 rounded-2xl p-5 flex flex-col justify-between transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-ashGray mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-[#09090B] border border-borderThin text-rose-300 font-medium">Darkside • Fine-Line</span>
+              <span>Ön Kol / Göğüs • 8-12 cm</span>
+            </div>
+            <div class="aspect-[4/3] rounded-xl bg-[#09090B] border border-borderThin/80 flex items-center justify-center p-5 mb-5">
+              <svg class="flash-art w-40 h-40 text-boneWhite" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Crescent Moon Crown -->
+                <path d="M100 18C88 20 80 30 80 42C80 54 88 64 100 66C91 61 86 52 86 42C86 32 91 23 100 18Z" />
+                <!-- Upper Wings -->
+                <path d="M92 84C64 60 26 64 18 86C34 94 52 104 82 106" />
+                <path d="M108 84C136 60 174 64 182 86C166 94 148 104 118 106" />
+                <!-- Lower Wings -->
+                <path d="M88 108C58 112 36 130 42 148C60 148 78 134 92 120" />
+                <path d="M112 108C142 112 164 130 158 148C140 148 122 134 108 120" />
+                <!-- Wing Eye Markings -->
+                <circle cx="52" cy="86" r="5" />
+                <circle cx="148" cy="86" r="5" />
+                <!-- Thorax & Skull Emblem -->
+                <ellipse cx="100" cy="108" rx="9" ry="28" fill="#09090B" />
+                <circle cx="100" cy="98" r="4" />
+                <line x1="98" y1="104" x2="102" y2="104" />
+                <!-- Antennae -->
+                <path d="M95 80C88 66 80 62 72 62M105 80C112 66 120 62 128 62" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold text-boneWhite tracking-wide">Nocturnal Moth</h3>
+            <p class="text-xs text-ashGray mt-1.5 mb-5 leading-relaxed">
+              Gece güvesi, hilal tacı ve ince noktalama gölgeli gotik illüstrasyon.
+            </p>
+          </div>
+          <button type="button" onclick="chooseFlashDesign('Nocturnal Moth', 'Darkside / Blackwork', '10 - 15 cm (Büyük)', 'Ön Kol / Üst Kol')" class="w-full py-2.5 px-4 rounded-xl bg-[#09090B] hover:bg-deepCrimson/35 border border-borderThin hover:border-crimsonAccent text-xs font-medium text-boneWhite transition-all flex items-center justify-center gap-2">
+            <span>Bu Tasarımı Seç &amp; Fiyat Sor</span>
+            <span class="text-rose-400">→</span>
+          </button>
+        </article>
+
+        <!-- Card 2: Crescent Sigil -->
+        <article data-tags="darkside" class="flash-card bg-cardDark border border-borderThin hover:border-crimsonAccent/55 rounded-2xl p-5 flex flex-col justify-between transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-ashGray mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-[#09090B] border border-borderThin text-rose-300 font-medium">Darkside</span>
+              <span>Ön Kol / Omurga • 10-15 cm</span>
+            </div>
+            <div class="aspect-[4/3] rounded-xl bg-[#09090B] border border-borderThin/80 flex items-center justify-center p-5 mb-5">
+              <svg class="flash-art w-40 h-40 text-boneWhite" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Vertical Spine -->
+                <line x1="100" y1="16" x2="100" y2="184" stroke-width="1.8" />
+                <polygon points="100,10 105,22 100,28 95,22" fill="currentColor" />
+                <polygon points="100,190 105,178 100,172 95,178" fill="currentColor" />
+                <!-- Crescent -->
+                <path d="M100 32C82 36 72 52 74 68C76 84 90 96 106 96C93 91 84 79 84 65C84 51 91 39 100 32Z" fill="currentColor" />
+                <!-- Cyber-Sigilism Symmetrical Blades -->
+                <path d="M100 76C72 56 44 66 36 92C56 80 78 86 96 102" stroke-width="1.8" />
+                <path d="M100 76C128 56 156 66 164 92C144 80 122 86 104 102" stroke-width="1.8" />
+                <path d="M100 112C76 116 62 138 68 162C78 144 88 138 100 142" stroke-width="1.5" />
+                <path d="M100 112C124 116 138 138 132 162C122 144 112 138 100 142" stroke-width="1.5" />
+                <circle cx="100" cy="102" r="4" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold text-boneWhite tracking-wide">Crescent Sigil</h3>
+            <p class="text-xs text-ashGray mt-1.5 mb-5 leading-relaxed">
+              Keskin hatlı cyber-sigilism ve hilal birleşimi; anatomik hatlara oturan dikey kompozisyon.
+            </p>
+          </div>
+          <button type="button" onclick="chooseFlashDesign('Crescent Sigil', 'Darkside / Blackwork', '10 - 15 cm (Büyük)', 'Ön Kol / Üst Kol')" class="w-full py-2.5 px-4 rounded-xl bg-[#09090B] hover:bg-deepCrimson/35 border border-borderThin hover:border-crimsonAccent text-xs font-medium text-boneWhite transition-all flex items-center justify-center gap-2">
+            <span>Bu Tasarımı Seç &amp; Fiyat Sor</span>
+            <span class="text-rose-400">→</span>
+          </button>
+        </article>
+
+        <!-- Card 3: Memento Skull -->
+        <article data-tags="darkside" class="flash-card bg-cardDark border border-borderThin hover:border-crimsonAccent/55 rounded-2xl p-5 flex flex-col justify-between transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-ashGray mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-[#09090B] border border-borderThin text-rose-300 font-medium">Darkside</span>
+              <span>Üst Kol / Omuz • 7-11 cm</span>
+            </div>
+            <div class="aspect-[4/3] rounded-xl bg-[#09090B] border border-borderThin/80 flex items-center justify-center p-5 mb-5">
+              <svg class="flash-art w-40 h-40 text-boneWhite" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Halo Ring -->
+                <circle cx="100" cy="86" r="64" stroke-dasharray="3 4" stroke-width="1" />
+                <!-- Anatomical Skull -->
+                <path d="M100 34C72 34 54 56 54 84C54 102 62 114 70 122V148H130V122C138 114 146 102 146 84C146 56 128 34 100 34Z" fill="#09090B" />
+                <!-- Eye Sockets -->
+                <ellipse cx="82" cy="90" rx="12" ry="13" />
+                <ellipse cx="118" cy="90" rx="12" ry="13" />
+                <circle cx="82" cy="90" r="4" fill="currentColor" />
+                <circle cx="118" cy="90" r="4" fill="currentColor" />
+                <!-- Nasal -->
+                <path d="M100 102L94 115H106L100 102Z" />
+                <!-- Jaw & Teeth -->
+                <line x1="78" y1="134" x2="122" y2="134" />
+                <line x1="85" y1="126" x2="85" y2="148" />
+                <line x1="95" y1="126" x2="95" y2="148" />
+                <line x1="105" y1="126" x2="105" y2="148" />
+                <line x1="115" y1="126" x2="115" y2="148" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold text-boneWhite tracking-wide">Memento Skull</h3>
+            <p class="text-xs text-ashGray mt-1.5 mb-5 leading-relaxed">
+              Klasik gravür tarama çizgileriyle işlenmiş karanlık kafatası ve yıldız halesi.
+            </p>
+          </div>
+          <button type="button" onclick="chooseFlashDesign('Memento Skull', 'Darkside / Blackwork', '5 - 10 cm (Orta)', 'Omuz / Sırt')" class="w-full py-2.5 px-4 rounded-xl bg-[#09090B] hover:bg-deepCrimson/35 border border-borderThin hover:border-crimsonAccent text-xs font-medium text-boneWhite transition-all flex items-center justify-center gap-2">
+            <span>Bu Tasarımı Seç &amp; Fiyat Sor</span>
+            <span class="text-rose-400">→</span>
+          </button>
+        </article>
+
+        <!-- Card 4: Serpent Whisper -->
+        <article data-tags="minimal fineline" class="flash-card bg-cardDark border border-borderThin hover:border-crimsonAccent/55 rounded-2xl p-5 flex flex-col justify-between transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-ashGray mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-[#09090B] border border-borderThin text-purple-300 font-medium">Minimal • Fine-Line</span>
+              <span>Bilek / Ayak Bileği • 4-7 cm</span>
+            </div>
+            <div class="aspect-[4/3] rounded-xl bg-[#09090B] border border-borderThin/80 flex items-center justify-center p-5 mb-5">
+              <svg class="flash-art w-40 h-40 text-boneWhite" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M108 32C128 44 130 68 100 82C70 96 68 120 100 134C128 146 124 168 94 182" stroke-width="1.9" />
+                <path d="M108 32C103 23 92 23 90 31C94 37 103 37 108 32Z" fill="#09090B" />
+                <path d="M89 30L80 26M89 32L80 36" stroke-width="1" />
+                <path d="M100 78L104 82L100 86L96 82Z" stroke-width="0.9" />
+                <path d="M100 130L104 134L100 138L96 134Z" stroke-width="0.9" />
+                <circle cx="72" cy="58" r="1.4" fill="currentColor" />
+                <circle cx="130" cy="112" r="1.4" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold text-boneWhite tracking-wide">Serpent Whisper</h3>
+            <p class="text-xs text-ashGray mt-1.5 mb-5 leading-relaxed">
+              Tek akışkan çizgide minimalist yılan silüeti; ince bilek ve köprücük kemiği yerleşimi.
+            </p>
+          </div>
+          <button type="button" onclick="chooseFlashDesign('Serpent Whisper', 'Minimal / Fine-Line', '3 - 5 cm (Mini)', 'Bilek / El')" class="w-full py-2.5 px-4 rounded-xl bg-[#09090B] hover:bg-deepCrimson/35 border border-borderThin hover:border-crimsonAccent text-xs font-medium text-boneWhite transition-all flex items-center justify-center gap-2">
+            <span>Bu Tasarımı Seç &amp; Fiyat Sor</span>
+            <span class="text-rose-400">→</span>
+          </button>
+        </article>
+
+        <!-- Card 5: Eclipse Dagger -->
+        <article data-tags="darkside fineline" class="flash-card bg-cardDark border border-borderThin hover:border-crimsonAccent/55 rounded-2xl p-5 flex flex-col justify-between transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-ashGray mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-[#09090B] border border-borderThin text-rose-300 font-medium">Darkside • Fine-Line</span>
+              <span>Ön Kol / Baldır • 9-14 cm</span>
+            </div>
+            <div class="aspect-[4/3] rounded-xl bg-[#09090B] border border-borderThin/80 flex items-center justify-center p-5 mb-5">
+              <svg class="flash-art w-40 h-40 text-boneWhite" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Eclipse Circle Behind Dagger -->
+                <circle cx="100" cy="96" r="34" stroke-width="1.1" />
+                <circle cx="100" cy="96" r="26" stroke-dasharray="2 3" stroke-width="0.9" />
+                <!-- Dagger -->
+                <circle cx="100" cy="20" r="5" />
+                <rect x="96" y="25" width="8" height="24" rx="2" />
+                <path d="M74 49H126L120 55H80L74 49Z" />
+                <path d="M92 55L100 182L108 55" fill="#09090B" />
+                <line x1="100" y1="55" x2="100" y2="174" stroke-width="0.9" />
+                <!-- Star Accents -->
+                <path d="M56 64L58 69L63 71L58 73L56 78L54 73L49 71L54 69Z" stroke-width="0.9" />
+                <path d="M144 118L146 123L151 125L146 127L144 132L142 127L137 125L142 123Z" stroke-width="0.9" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold text-boneWhite tracking-wide">Eclipse Dagger</h3>
+            <p class="text-xs text-ashGray mt-1.5 mb-5 leading-relaxed">
+              Ay tutulması çemberi içinden geçen ince işçilikli antik hançer illüstrasyonu.
+            </p>
+          </div>
+          <button type="button" onclick="chooseFlashDesign('Eclipse Dagger', 'Darkside / Blackwork', '10 - 15 cm (Büyük)', 'Ön Kol / Üst Kol')" class="w-full py-2.5 px-4 rounded-xl bg-[#09090B] hover:bg-deepCrimson/35 border border-borderThin hover:border-crimsonAccent text-xs font-medium text-boneWhite transition-all flex items-center justify-center gap-2">
+            <span>Bu Tasarımı Seç &amp; Fiyat Sor</span>
+            <span class="text-rose-400">→</span>
+          </button>
+        </article>
+
+        <!-- Card 6: Minimal Botanical -->
+        <article data-tags="minimal fineline" class="flash-card bg-cardDark border border-borderThin hover:border-crimsonAccent/55 rounded-2xl p-5 flex flex-col justify-between transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between text-[11px] text-ashGray mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-[#09090B] border border-borderThin text-purple-300 font-medium">Minimal • Fine-Line</span>
+              <span>Bilek / Kaburga • 5-9 cm</span>
+            </div>
+            <div class="aspect-[4/3] rounded-xl bg-[#09090B] border border-borderThin/80 flex items-center justify-center p-5 mb-5">
+              <svg class="flash-art w-40 h-40 text-boneWhite" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M102 180C98 138 106 94 96 32" />
+                <path d="M100 144C78 138 64 146 60 158C76 160 90 154 100 144Z" />
+                <path d="M101 122C122 114 136 122 140 134C126 136 112 130 101 122Z" />
+                <path d="M101 100C78 92 64 100 60 112C74 114 88 108 101 100Z" />
+                <path d="M100 78C120 70 134 76 138 88C124 90 112 86 100 78Z" />
+                <path d="M98 56C82 50 72 56 70 66C80 68 90 63 98 56Z" />
+                <path d="M96 32C91 24 93 16 96 13C99 16 101 24 96 32Z" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold text-boneWhite tracking-wide">Minimal Botanical</h3>
+            <p class="text-xs text-ashGray mt-1.5 mb-5 leading-relaxed">
+              Tek iğne (single-needle) hassasiyetinde zarif botanik dal ve yaprak formu.
+            </p>
+          </div>
+          <button type="button" onclick="chooseFlashDesign('Minimal Botanical', 'Minimal / Fine-Line', '5 - 10 cm (Orta)', 'Bilek / El')" class="w-full py-2.5 px-4 rounded-xl bg-[#09090B] hover:bg-deepCrimson/35 border border-borderThin hover:border-crimsonAccent text-xs font-medium text-boneWhite transition-all flex items-center justify-center gap-2">
+            <span>Bu Tasarımı Seç &amp; Fiyat Sor</span>
+            <span class="text-rose-400">→</span>
+          </button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. HYGIENE & PROCESS TRUST BLOCK -->
+  <section id="hijyen" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-borderThin bg-[#0B0B0E]">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs uppercase tracking-[0.2em] text-rose-400 font-medium block mb-2">Hijyen &amp; Süreç</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-boneWhite">
+          Medikal Disiplin &amp; Sanatsal Odak
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 01 -->
+        <div class="bg-cardDark border border-borderThin hover:border-zinc-700 rounded-2xl p-7 transition-all">
+          <span class="font-editorial text-sm tracking-[0.22em] text-rose-400 block mb-4">01 / MEDİKAL STERİLİZASYON</span>
+          <h3 class="text-lg font-semibold text-boneWhite mb-2.5">Tam Steril &amp; Tek Kullanımlık</h3>
+          <p class="text-xs sm:text-sm text-ashGray leading-relaxed">
+            Tek kullanımlık kartuş iğneler, vegan sertifikalı siyah pigmentler ve tüm yüzeylerde tek seferlik bariyer koruması ile tam steril çalışma alanı.
+          </p>
+        </div>
+
+        <!-- Card 02 -->
+        <div class="bg-cardDark border border-borderThin hover:border-zinc-700 rounded-2xl p-7 transition-all">
+          <span class="font-editorial text-sm tracking-[0.22em] text-rose-400 block mb-4">02 / KİŞİYE ÖZEL ESKİZ</span>
+          <h3 class="text-lg font-semibold text-boneWhite mb-2.5">Anatomiye Özel Tasarım</h3>
+          <p class="text-xs sm:text-sm text-ashGray leading-relaxed">
+            Kopya tasarım yerine anatomine ve tarzına özel hazırlanan özgün dark-art ve fine-line çizimler. Stencil yerleşimi içine sinene kadar revize edilir.
+          </p>
+        </div>
+
+        <!-- Card 03 -->
+        <div class="bg-cardDark border border-borderThin hover:border-zinc-700 rounded-2xl p-7 transition-all">
+          <span class="font-editorial text-sm tracking-[0.22em] text-rose-400 block mb-4">03 / BİREBİR STÜDYO DENEYİMİ</span>
+          <h3 class="text-lg font-semibold text-boneWhite mb-2.5">Beylikdüzü Özel Ortam</h3>
+          <p class="text-xs sm:text-sm text-ashGray leading-relaxed">
+            Beylikdüzü'nde kalabalıktan uzak, sadece randevulu ve sakin çalışma ortamı. Her seans yalnızca tek misafire ayrılır.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SMART PRICE & APPOINTMENT CALCULATOR -->
+  <section id="fiyat-hesaplama" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-borderThin">
+    <div class="max-w-7xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <span class="text-xs uppercase tracking-[0.2em] text-rose-400 font-medium block mb-2">Fiyat Hesaplama</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-boneWhite mb-2">
+          Akıllı Fiyat &amp; Randevu Hesaplayıcı
+        </h2>
+        <p class="text-xs sm:text-sm text-ashGray">
+          Tarz, boyut ve bölge seçimine göre tahmini seans süresi ve fiyat aralığını anında görüntüle; tek tıkla WhatsApp üzerinden randevunu oluştur.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Side: Interactive Selection Controls (7 Cols) -->
+        <div class="lg:col-span-7 bg-cardDark border border-borderThin rounded-2xl p-6 sm:p-8 space-y-7">
+
+          <!-- Selected Design Selector -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <label class="text-xs uppercase tracking-[0.16em] text-boneWhite font-medium">Seçili Tasarım</label>
+              <span class="text-[11px] text-ashGray">Opsiyonel</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" id="custom-design-btn" onclick="resetToCustomDesign()" class="px-4 py-2.5 rounded-xl border border-crimsonAccent bg-deepCrimson/25 text-xs text-boneWhite font-medium transition-all">
+                Özel Fikir / Kendi Tasarımım
+              </button>
+              <div id="active-flash-pill" class="hidden items-center gap-2 px-3.5 py-2 rounded-xl bg-[#09090B] border border-crimsonAccent/70 text-xs text-rose-300">
+                <span>✦ Flash: <strong id="active-flash-title" class="text-boneWhite font-medium"></strong></span>
+                <button type="button" onclick="resetToCustomDesign()" class="text-ashGray hover:text-boneWhite ml-1">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Style Selection -->
+          <div>
+            <label class="block text-xs uppercase tracking-[0.16em] text-boneWhite font-medium mb-3">
+              1. Tarz
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" data-style="Darkside / Blackwork" data-mult="1.15" class="calc-style active px-4 py-3 rounded-xl border border-crimsonAccent bg-deepCrimson/25 text-boneWhite text-xs sm:text-sm text-left transition-all">
+                Darkside / Blackwork
+              </button>
+              <button type="button" data-style="Minimal / Fine-Line" data-mult="1.0" class="calc-style px-4 py-3 rounded-xl border border-borderThin bg-[#09090B] text-ashGray hover:text-boneWhite text-xs sm:text-sm text-left transition-all">
+                Minimal / Fine-Line
+              </button>
+              <button type="button" data-style="Yazı / Sembol" data-mult="0.9" class="calc-style px-4 py-3 rounded-xl border border-borderThin bg-[#09090B] text-ashGray hover:text-boneWhite text-xs sm:text-sm text-left transition-all">
+                Yazı / Sembol
+              </button>
+            </div>
+          </div>
+
+          <!-- Size Selection -->
+          <div>
+            <label class="block text-xs uppercase tracking-[0.16em] text-boneWhite font-medium mb-3">
+              2. Yaklaşık Boyut
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" data-size="3 - 5 cm (Mini)" data-min="1200" data-max="1800" data-time="45 - 60 Dakika" class="calc-size active px-4 py-3 rounded-xl border border-crimsonAccent bg-deepCrimson/25 text-boneWhite text-xs sm:text-sm text-left transition-all">
+                3 - 5 cm (Mini)
+              </button>
+              <button type="button" data-size="5 - 10 cm (Orta)" data-min="1800" data-max="2800" data-time="1 - 2 Saat" class="calc-size px-4 py-3 rounded-xl border border-borderThin bg-[#09090B] text-ashGray hover:text-boneWhite text-xs sm:text-sm text-left transition-all">
+                5 - 10 cm (Orta)
+              </button>
+              <button type="button" data-size="10 - 15 cm (Büyük)" data-min="2800" data-max="4500" data-time="2.5 - 4 Saat" class="calc-size px-4 py-3 rounded-xl border border-borderThin bg-[#09090B] text-ashGray hover:text-boneWhite text-xs sm:text-sm text-left transition-all">
+                10 - 15 cm (Büyük)
+              </button>
+              <button type="button" data-size="15+ cm (Özel Proje)" data-min="4500" data-max="7500" data-time="4+ Saat (Özel Seans)" class="calc-size px-4 py-3 rounded-xl border border-borderThin bg-[#09090B] text-ashGray hover:text-boneWhite text-xs sm:text-sm text-left transition-all">
+                15+ cm (Özel Proje)
+              </button>
+            </div>
+          </div>
+
+          <!-- Placement Selection -->
+          <div>
+            <label class="block text-xs uppercase tracking-[0.16em] text-boneWhite font-medium mb-3">
+              3. Uygulama Bölgesi
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <button type="button" data-place="Bilek / El" data-pmult="1.0" class="calc-place active px-3.5 py-3 rounded-xl border border-crimsonAccent bg-deepCrimson/25 text-boneWhite text-xs text-left transition-all">
+                Bilek / El
+              </button>
+              <button type="button" data-place="Ön Kol / Üst Kol" data-pmult="1.0" class="calc-place px-3.5 py-3 rounded-xl border border-borderThin bg-[#09090B] text-ashGray hover:text-boneWhite text-xs text-left transition-all">
+                Ön Kol / Üst Kol
+              </button>
+              <button type="button" data-place="Omuz / Sırt" data-pmult="1.05" class="calc-place px-3.5 py-3 rounded-xl border border-borderThin bg-[#09090B] text-ashGray hover:text-boneWhite text-xs text-left transition-all">
+                Omuz / Sırt
+              </button>
+              <button type="button" data-place="Bacak / Ayak Bileği" data-pmult="1.0" class="calc-place px-3.5 py-3 rounded-xl border border-borderThin bg-[#09090B] text-ashGray hover:text-boneWhite text-xs text-left transition-all">
+                Bacak / Ayak Bileği
+              </button>
+              <button type="button" data-place="Boyun / Kaburga" data-pmult="1.15" class="calc-place px-3.5 py-3 rounded-xl border border-borderThin bg-[#09090B] text-ashGray hover:text-boneWhite text-xs text-left transition-all">
+                Boyun / Kaburga
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Note -->
+          <div>
+            <label for="user-note" class="block text-xs uppercase tracking-[0.16em] text-boneWhite font-medium mb-2.5">
+              Ek Not / Tercih Edilen Gün (Opsiyonel)
+            </label>
+            <input
+              type="text"
+              id="user-note"
+              placeholder="Örn: Hafta sonu öğleden sonra uygunum..."
+              class="w-full px-4 py-3 rounded-xl bg-[#09090B] border border-borderThin focus:border-crimsonAccent focus:outline-none text-xs sm:text-sm text-boneWhite placeholder:text-zinc-600 transition-colors"
+            />
+          </div>
+        </div>
+
+        <!-- Right Side: Live Summary & WhatsApp Booking Card (5 Cols) -->
+        <div class="lg:col-span-5 bg-cardDark border border-crimsonAccent/45 rounded-2xl p-6 sm:p-7 space-y-6 lg:sticky lg:top-24 shadow-2xl shadow-black/70">
+          <div class="flex items-center justify-between border-b border-borderThin pb-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.18em] text-rose-400 block">Canlı Teklif Özeti</span>
+              <h3 class="font-editorial text-xl font-semibold text-boneWhite mt-0.5">Seans &amp; Fiyat Planı</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-[#09090B] border border-borderThin text-[11px] text-ashGray">Beylikdüzü</span>
+          </div>
+
+          <!-- Dynamic Estimates -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-[#09090B] border border-borderThin">
+              <span class="text-[11px] text-ashGray block mb-1">Tahmini Fiyat Aralığı</span>
+              <span id="price-range" class="text-sm sm:text-base font-semibold text-boneWhite">1.350 ₺ – 2.050 ₺</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#09090B] border border-borderThin">
+              <span class="text-[11px] text-ashGray block mb-1">Tahmini Seans Süresi</span>
+              <span id="session-duration" class="text-xs sm:text-sm font-medium text-rose-300">45 - 60 Dakika</span>
+            </div>
+          </div>
+
+          <!-- Auto-Generated Turkish WhatsApp Message Preview -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] uppercase tracking-wider text-ashGray">Otomatik Randevu Mesajı</span>
+              <button type="button" onclick="copyBookingMessage()" class="text-[11px] text-rose-400 hover:text-rose-300 underline underline-offset-4">
+                Metni Kopyala
+              </button>
+            </div>
+            <div id="wa-message-box" class="p-4 rounded-xl bg-[#09090B] border border-borderThin text-xs text-boneWhite/90 leading-relaxed whitespace-pre-line select-all"></div>
+          </div>
+
+          <!-- Primary & Secondary Action Buttons -->
+          <div class="space-y-3">
+            <button type="button" onclick="openWhatsAppBooking()" class="btn-crimson w-full py-3.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-boneWhite transition-all flex items-center justify-center gap-2.5">
+              <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+              </svg>
+              <span>WhatsApp ile Fiyat &amp; Randevu Al</span>
+            </button>
+
+            <button type="button" onclick="copyForInstagramDM()" class="w-full py-3 px-4 rounded-xl bg-[#09090B] hover:bg-cardHover border border-borderThin hover:border-zinc-600 text-xs font-medium text-boneWhite transition-all flex items-center justify-center gap-2">
+              <span>Mesajı Kopyala (Instagram DM İçin)</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ ACCORDION SECTION -->
+  <section class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-borderThin bg-[#0B0B0E]">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-[0.2em] text-rose-400 font-medium block mb-2">SSS</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-boneWhite">
+          Sıkça Sorulan Sorular
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        <!-- FAQ 1 -->
+        <div class="faq-item bg-cardDark border border-borderThin rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-medium text-boneWhite hover:text-rose-200 transition-colors">
+            <span>Randevu öncesi hazırlık nasıl olmalı?</span>
+            <span class="faq-plus text-rose-400 text-lg transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner px-6 pb-4 pt-3 border-t border-borderThin/70 text-xs sm:text-sm text-ashGray leading-relaxed">
+              Seans öncesi karnının tok olması, iyi dinlenmiş olman ve dövme yapılacak bölgeyi önceden nemlendirmen konforunu artırır. Randevudan 24 saat önce alkol ve kan sulandırıcı tüketiminden kaçınmanı öneririz.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item bg-cardDark border border-borderThin rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-medium text-boneWhite hover:text-rose-200 transition-colors">
+            <span>İyileşme süreci nasıl işler?</span>
+            <span class="faq-plus text-rose-400 text-lg transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner px-6 pb-4 pt-3 border-t border-borderThin/70 text-xs sm:text-sm text-ashGray leading-relaxed">
+              Uygulama sonunda koruyucu medikal bant uygulanır. Ortalama 10–14 günlük yenilenme sürecinde önereceğimiz bakım kremini ince tabaka halinde sürmen ve ilk 2 hafta deniz, havuz ile doğrudan güneş ışığından koruman yeterlidir.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item bg-cardDark border border-borderThin rounded-2xl overflow-hidden">
+          <button type="button" class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-medium text-boneWhite hover:text-rose-200 transition-colors">
+            <span>Özel tasarım süreci nasıl ilerliyor?</span>
+            <span class="faq-plus text-rose-400 text-lg transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-body">
+            <div class="faq-inner px-6 pb-4 pt-3 border-t border-borderThin/70 text-xs sm:text-sm text-ashGray leading-relaxed">
+              Aklındaki fikri, referans görselleri ve bölge ölçüsünü WhatsApp veya Instagram DM üzerinden paylaştığında VESPER'in Darkside &amp; Minimal çizgisine göre özgün bir eskiz hazırlanır. Onayının ardından randevu gününde vücut hatlarına göre boyutlandırılarak uygulanır.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer id="iletisim" class="py-12 px-4 sm:px-6 lg:px-8 bg-[#09090B]">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col items-center md:items-start gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl font-light tracking-[0.14em] text-boneWhite lowercase">vesper</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-cardDark border border-borderThin text-[11px] text-ashGray">
+            📍 Beylikdüzü / İstanbul
+          </span>
+        </div>
+        <p class="text-xs text-ashGray">
+          Darkside &amp; Minimal Tattoo — Kişiye özel tasarım ve randevulu stüdyo.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center md:items-end gap-2 text-xs">
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="tel:+905468688788" class="text-boneWhite hover:text-emerald-400 transition-colors font-medium">
+            📞 0546 868 87 88
+          </a>
+          <span class="text-zinc-700">•</span>
+          <a href="https://instagram.com/vesper.x666" target="_blank" rel="noopener noreferrer" class="text-boneWhite hover:text-rose-300 transition-colors font-medium">
+            Instagram: @vesper.x666 ↗
+          </a>
+        </div>
+        <p class="text-[11px] text-zinc-600">
+          © 2026 VESPER Tattoo. Tüm hakları saklıdır.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    const WHATSAPP_NUMBER = "905468688788";
+    const INSTAGRAM_LINK = "https://instagram.com/vesper.x666";
+
+    const state = {
+      selectedDesign: "Özel Fikir / Kendi Tasarımım",
+      isFlash: false,
+      style: "Darkside / Blackwork",
+      styleMult: 1.15,
+      size: "3 - 5 cm (Mini)",
+      minPrice: 1200,
+      maxPrice: 1800,
+      duration: "45 - 60 Dakika",
+      placement: "Bilek / El",
+      placeMult: 1.0,
+      note: ""
+    };
+
+    // Toast notification helper
+    let toastTimer;
+    function notify(msg) {
+      const toast = document.getElementById("toast");
+      const text = document.getElementById("toast-text");
+      text.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-4");
+      }, 3400);
+    }
+
+    // Clipboard copy using execCommand for full compatibility
+    function copyToClipboard(text) {
+      const el = document.createElement("textarea");
+      el.value = text;
+      el.style.position = "fixed";
+      el.style.opacity = "0";
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {
+        console.error(e);
+      }
+      document.body.removeChild(el);
+    }
+
+    function formatTL(num) {
+      const rounded = Math.round(num / 50) * 50;
+      return rounded.toLocaleString("tr-TR") + " ₺";
+    }
+
+    function buildWhatsAppMessage() {
+      const designText = state.isFlash
+        ? `Flash Tasarım (${state.selectedDesign})`
+        : "Özel Fikir / Kendi Tasarımım";
+      const noteLine = state.note.trim() ? `\n• Not: ${state.note.trim()}` : "";
+
+      return `Merhaba VESPER (@vesper.x666), Beylikdüzü stüdyonuz için randevu ve net fiyat bilgisi almak istiyorum:\n\n• Tasarım: ${designText}\n• Tarz: ${state.style}\n• Boyut: ${state.size}\n• Bölge: ${state.placement}${noteLine}\n\nMüsaitlik durumunuzu paylaşabilir misiniz?`;
+    }
+
+    function renderCalculator() {
+      const totalMult = state.styleMult * state.placeMult;
+      const calcMin = state.minPrice * totalMult;
+      const calcMax = state.maxPrice * totalMult;
+
+      document.getElementById("price-range").textContent = `${formatTL(calcMin)} – ${formatTL(calcMax)}`;
+      document.getElementById("session-duration").textContent = state.duration;
+      document.getElementById("wa-message-box").textContent = buildWhatsAppMessage();
+
+      const customBtn = document.getElementById("custom-design-btn");
+      const flashPill = document.getElementById("active-flash-pill");
+      const flashTitle = document.getElementById("active-flash-title");
+
+      if (state.isFlash) {
+        customBtn.classList.remove("border-crimsonAccent", "bg-deepCrimson/25", "text-boneWhite");
+        customBtn.classList.add("border-borderThin", "bg-[#09090B]", "text-ashGray");
+        flashTitle.textContent = state.selectedDesign;
+        flashPill.classList.remove("hidden");
+        flashPill.classList.add("inline-flex");
+      } else {
+        customBtn.classList.add("border-crimsonAccent", "bg-deepCrimson/25", "text-boneWhite");
+        customBtn.classList.remove("border-borderThin", "bg-[#09090B]", "text-ashGray");
+        flashPill.classList.add("hidden");
+        flashPill.classList.remove("inline-flex");
+      }
+    }
+
+    function setActiveGroup(selector, matchAttr, matchVal) {
+      document.querySelectorAll(selector).forEach(btn => {
+        if (btn.dataset[matchAttr] === matchVal) {
+          btn.classList.add("active", "border-crimsonAccent", "bg-deepCrimson/25", "text-boneWhite");
+          btn.classList.remove("border-borderThin", "bg-[#09090B]", "text-ashGray");
+        } else {
+          btn.classList.remove("active", "border-crimsonAccent", "bg-deepCrimson/25", "text-boneWhite");
+          btn.classList.add("border-borderThin", "bg-[#09090B]", "text-ashGray");
+        }
+      });
+    }
+
+    // Style buttons
+    document.querySelectorAll(".calc-style").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.style = btn.dataset.style;
+        state.styleMult = parseFloat(btn.dataset.mult);
+        setActiveGroup(".calc-style", "style", state.style);
+        renderCalculator();
+      });
+    });
+
+    // Size buttons
+    document.querySelectorAll(".calc-size").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.size = btn.dataset.size;
+        state.minPrice = parseFloat(btn.dataset.min);
+        state.maxPrice = parseFloat(btn.dataset.max);
+        state.duration = btn.dataset.time;
+        setActiveGroup(".calc-size", "size", state.size);
+        renderCalculator();
+      });
+    });
+
+    // Placement buttons
+    document.querySelectorAll(".calc-place").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.placement = btn.dataset.place;
+        state.placeMult = parseFloat(btn.dataset.pmult);
+        setActiveGroup(".calc-place", "place", state.placement);
+        renderCalculator();
+      });
+    });
+
+    // Note input
+    document.getElementById("user-note").addEventListener("input", (e) => {
+      state.note = e.target.value;
+      renderCalculator();
+    });
+
+    // Select Flash Design from Gallery
+    function chooseFlashDesign(name, style, size, place) {
+      state.isFlash = true;
+      state.selectedDesign = name;
+      state.style = style;
+      state.size = size;
+      state.placement = place;
+
+      const styleBtn = Array.from(document.querySelectorAll(".calc-style")).find(b => b.dataset.style === style);
+      if (styleBtn) state.styleMult = parseFloat(styleBtn.dataset.mult);
+
+      const sizeBtn = Array.from(document.querySelectorAll(".calc-size")).find(b => b.dataset.size === size);
+      if (sizeBtn) {
+        state.minPrice = parseFloat(sizeBtn.dataset.min);
+        state.maxPrice = parseFloat(sizeBtn.dataset.max);
+        state.duration = sizeBtn.dataset.time;
+      }
+
+      const placeBtn = Array.from(document.querySelectorAll(".calc-place")).find(b => b.dataset.place === place);
+      if (placeBtn) state.placeMult = parseFloat(placeBtn.dataset.pmult);
+
+      setActiveGroup(".calc-style", "style", state.style);
+      setActiveGroup(".calc-size", "size", state.size);
+      setActiveGroup(".calc-place", "place", state.placement);
+      renderCalculator();
+
+      document.getElementById("fiyat-hesaplama").scrollIntoView({ behavior: "smooth" });
+      notify(`"${name}" tasarımı fiyat hesaplayıcıya aktarıldı.`);
+    }
+
+    function resetToCustomDesign() {
+      state.isFlash = false;
+      state.selectedDesign = "Özel Fikir / Kendi Tasarımım";
+      renderCalculator();
+    }
+
+    function copyBookingMessage() {
+      copyToClipboard(buildWhatsAppMessage());
+      notify("Randevu mesajı panoya kopyalandı!");
+    }
+
+    function openWhatsAppBooking() {
+      const encoded = encodeURIComponent(buildWhatsAppMessage());
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, "_blank", "noopener,noreferrer");
+    }
+
+    function copyForInstagramDM() {
+      copyToClipboard(buildWhatsAppMessage());
+      notify("Mesaj kopyalandı! @vesper.x666 Instagram sayfasına yönlendiriliyorsunuz...");
+      setTimeout(() => {
+        window.open(INSTAGRAM_LINK, "_blank", "noopener,noreferrer");
+      }, 900);
+    }
+
+    // Flash Gallery Filtering
+    document.querySelectorAll(".filter-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        const filter = tab.dataset.filter;
+        document.querySelectorAll(".filter-tab").forEach(t => {
+          t.classList.remove("active", "bg-cardHover", "text-boneWhite", "border-crimsonAccent/70");
+          t.classList.add("bg-cardDark", "text-ashGray", "border-borderThin");
+        });
+        tab.classList.add("active", "bg-cardHover", "text-boneWhite", "border-crimsonAccent/70");
+        tab.classList.remove("bg-cardDark", "text-ashGray", "border-borderThin");
+
+        document.querySelectorAll("#flash-grid .flash-card").forEach(card => {
+          const tags = card.dataset.tags.split(" ");
+          if (filter === "all" || tags.includes(filter)) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const plus = btn.querySelector(".faq-plus");
+        const isOpen = item.classList.contains("open");
+
+        document.querySelectorAll(".faq-item").forEach(other => {
+          other.classList.remove("open");
+          other.querySelector(".faq-plus").style.transform = "rotate(0deg)";
+        });
+
+        if (!isOpen) {
+          item.classList.add("open");
+          plus.style.transform = "rotate(45deg)";
+        }
+      });
+    });
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", renderCalculator);
+  </script>
+</body>
+</html>
